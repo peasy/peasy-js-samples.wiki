@@ -51,15 +51,30 @@ Now let's attempt to create a new product, supplying all of the required informa
 
 Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the product id that was assigned.
 
-**** Inventory Items
+#### Inventory Items
 Now let's query for existing inventory items:
 <img src="https://www.dropbox.com/s/nasr7wolmg0a3fe/Screen%20Shot%202016-08-18%20at%208.25.13%20PM.png?dl=0&raw=1"/> 
 
-You should notice that inventory items are returned and that a status code of 200 is returned.  Make special note of the inventory item with the product id of 3.  This inventory item was created on our behalf when we created the Javascript: the good parts product.
+You should notice that inventory items are returned and that a status code of 200 is returned.  
 
+Make special note of the inventory item with the product id of 3.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product.
+
+#### Orders
+Now let's create a new order on behalf of our new customer:
 <img src="https://www.dropbox.com/s/erh57336ah3vlc1/Screen%20Shot%202016-08-18%20at%208.27.29%20PM.png?dl=0&raw=1"/> 
+
+Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the order id that was assigned.
+
+Now let's add an order item specifying our new product (Javascript: the good parts) to the order:
 <img src="https://www.dropbox.com/s/kb9og4fvecqf3ry/Screen%20Shot%202016-08-18%20at%208.31.28%20PM.png?dl=0&raw=1"/> 
+
+Notice that a POST request was made with the content type set as application/json.  The [OrderItemService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js) has been wired up with [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) associated with the insert that ensures that the order item's amount == the product price * quantity.  Therefore, because we specified an amount of *51*, we received a 400 status code and a validation error in our response payload.
+
+Let's correct our mistake and attempt to create the order item again:
 <img src="https://www.dropbox.com/s/tjdurlrkuxmjnyu/Screen%20Shot%202016-08-18%20at%208.31.50%20PM.png?dl=0&raw=1"/> 
+
+Notice that the request resulted with a status code of 201.  Make note of the order item id that was assigned.
+
 <img src="https://www.dropbox.com/s/3mxi2dvw6si6fkc/Screen%20Shot%202016-08-18%20at%208.33.23%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/hofhiqs5fhosh2h/Screen%20Shot%202016-08-18%20at%208.34.41%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/tja1xyzfl07nbp9/Screen%20Shot%202016-08-18%20at%208.34.54%20PM.png?dl=0&raw=1"/> 
