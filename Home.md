@@ -23,7 +23,7 @@ Notice that a POST request was made with the content type set as application/jso
 Now let's query for existing categories:
 <img src="https://www.dropbox.com/s/c9fpz6n15qqywmh/Screen%20Shot%202016-08-18%20at%208.19.44%20PM.png?dl=0&raw=1"/> 
 
-You should notice that one category is returned and that a status code of 200 is returned.
+You should notice that two categories are returned and that a status code of 200 is returned.
 
 
 Let's create a new category:
@@ -50,6 +50,12 @@ Now let's attempt to create a new product, supplying all of the required informa
 <img src="https://www.dropbox.com/s/62oqkg6gyubilmy/Screen%20Shot%202016-08-18%20at%208.24.11%20PM.png?dl=0&raw=1"/> 
 
 Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the product id that was assigned.
+
+Finally, let's delete a product that is no longer needed:
+
+<img src="https://www.dropbox.com/s/cwxfq4x790oyx1f/Screen%20Shot%202016-08-18%20at%208.50.10%20PM.png?dl=0&raw=1"/> 
+
+Notice that a DELETE request was made and resulted with a status code of 204.
 
 #### Inventory Items
 Now let's query for existing inventory items:
@@ -78,7 +84,7 @@ Notice that the request resulted with a status code of 201.  Make note of the or
 Now let's submit the order item, which indicates that it is ready to be shipped:
 <img src="https://www.dropbox.com/s/3mxi2dvw6si6fkc/Screen%20Shot%202016-08-18%20at%208.33.23%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json.  This may be confusing, as what we are really doing is moving order item from a PENDING state to a SUBMITTED state.  This move operation is really more of an RPC action, which goes against the grain of a RESTFul design.  However, due to security reasons, it makes most sense to expose the submission action as a POST against a order item.
+Here a POST request was made with the content type set as application/json.  This may be confusing, as what we are really doing is moving order item from a PENDING state to a SUBMITTED state.  This move operation is really more of an RPC action, which goes against the grain of a RESTFul design.  However, due to security reasons, it makes most sense to expose the submission action as a POST against a order item.
 
 Now that we've posted the order item, let's go ahead and ship it:
 <img src="https://www.dropbox.com/s/tja1xyzfl07nbp9/Screen%20Shot%202016-08-18%20at%208.34.54%20PM.png?dl=0&raw=1"/> 
@@ -107,8 +113,19 @@ You should notice that the inventory item is returned and that a status code of 
 
 #### Concurrency and payload versioning
 
+This application was developed with concurrency in mind, and follows the last-write-wins approach on a *field* level.  That stated, this api allows updates to entities on the individual field level for the majority of the entities.
+
+Let's take a look by querying for product id:
+<img src="https://www.dropbox.com/s/sirfcoyezkff02n/Screen%20Shot%202016-08-19%20at%201.31.37%20PM.png?dl=0&raw=1"/>
+
+Now let's update the name field for the product:
+
+<img src="https://www.dropbox.com/s/hmlh85dht2brlwu/Screen%20Shot%202016-08-19%20at%201.32.11%20PM.png?dl=0&raw=1"/>
+<img src="https://www.dropbox.com/s/8vun1bixq4ckjt2/Screen%20Shot%202016-08-19%20at%201.32.40%20PM.png?dl=0&raw=1"/>
+
+
 <img src="https://www.dropbox.com/s/mlo5u66gk2jl57r/Screen%20Shot%202016-08-18%20at%208.42.46%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/n2xbbp46zegp8ar/Screen%20Shot%202016-08-18%20at%208.43.48%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/p9w3pzpmy72ghxl/Screen%20Shot%202016-08-18%20at%208.44.33%20PM.png?dl=0&raw=1"/> 
-<img src="https://www.dropbox.com/s/cwxfq4x790oyx1f/Screen%20Shot%202016-08-18%20at%208.50.10%20PM.png?dl=0&raw=1"/> 
+
 
