@@ -75,9 +75,18 @@ Let's correct our mistake and attempt to create the order item again:
 
 Notice that the request resulted with a status code of 201.  Make note of the order item id that was assigned.
 
+Now let's submit the order item, which indicates that it is ready to be shipped:
 <img src="https://www.dropbox.com/s/3mxi2dvw6si6fkc/Screen%20Shot%202016-08-18%20at%208.33.23%20PM.png?dl=0&raw=1"/> 
-<img src="https://www.dropbox.com/s/hofhiqs5fhosh2h/Screen%20Shot%202016-08-18%20at%208.34.41%20PM.png?dl=0&raw=1"/> 
+
+Notice that a POST request was made with the content type set as application/json.  This may be confusing, as what we are really doing is moving order item from a PENDING state to a SUBMITTED state.  This move operation is really more of an RPC action, which goes against the grain of a RESTFul design.  However, due to security reasons, it makes most sense to expose the submission action as a POST against a order item.
+
+Now that we've posted the order item, let's go ahead and ship it:
 <img src="https://www.dropbox.com/s/tja1xyzfl07nbp9/Screen%20Shot%202016-08-18%20at%208.34.54%20PM.png?dl=0&raw=1"/> 
+
+Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  However, notice that the status is set to BACKORDERED.  This is because we never updated the inventory quantity for the "Javascript: the good parts" product.
+
+Let's do that now:
+
 <img src="https://www.dropbox.com/s/yxksysa27oezazt/Screen%20Shot%202016-08-18%20at%208.37.51%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/74p7mgb6a9aejbp/Screen%20Shot%202016-08-18%20at%208.38.18%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/ahflcf9q1vwfaqb/Screen%20Shot%202016-08-18%20at%208.38.42%20PM.png?dl=0&raw=1"/> 
