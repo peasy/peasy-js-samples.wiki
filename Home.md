@@ -1,7 +1,32 @@
+Application Walkthrough
+
+The sample application is a ficticious order entry / inventory management system web api. 
+
+This walkthrough will cover creating a customer, category, product, and placing an order on behalf of the new customer via the api. Further, you will ship an order and see how it affects inventory as well.  Along the way, you will see the peasy-js validation rules engine in action and how you can use concurrency techniques within your middle tier.
+
+In order to successfully follow along with this tutorial, please be sure to read [running the application] (https://github.com/peasy/peasy-js-samples#running-the-application).
+
+This tutorial uses [Postman](https://www.getpostman.com/) to interact with the web api, however, you can choose to use whatever http communication tool that you are comfortable with.
+
+To begin, let's query our current users:
 <img src="https://www.dropbox.com/s/pfbhe6g2jcssinf/Screen%20Shot%202016-08-18%20at%208.18.42%20PM.png?dl=0&raw=1"/>   
+
+You should notice that one customer is returned and that a status code of 200 is returned.
+
+Let's create a new customer who we will eventually place an order on behalf of:
 <img src="https://www.dropbox.com/s/wi19y15nl6ygw68/Screen%20Shot%202016-08-18%20at%208.19.24%20PM.png?dl=0&raw=1"/> 
+
+Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the customer id that was assigned.
+
+Now let's query for existing categories:
 <img src="https://www.dropbox.com/s/c9fpz6n15qqywmh/Screen%20Shot%202016-08-18%20at%208.19.44%20PM.png?dl=0&raw=1"/> 
+
+You should notice that one category is returned and that a status code of 200 is returned.
+
+
+Let's create a new category:
 <img src="https://www.dropbox.com/s/oq7ckrb4nbhqcg0/Screen%20Shot%202016-08-18%20at%208.20.19%20PM.png?dl=0&raw=1"/> 
+
 <img src="https://www.dropbox.com/s/4l528dm5sgj2cz5/Screen%20Shot%202016-08-18%20at%208.20.51%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/vgxyquibdyqm82t/Screen%20Shot%202016-08-18%20at%208.23.19%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/62oqkg6gyubilmy/Screen%20Shot%202016-08-18%20at%208.24.11%20PM.png?dl=0&raw=1"/> 
