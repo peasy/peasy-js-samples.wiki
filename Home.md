@@ -97,16 +97,15 @@ Now that the inventory has been updated, let's attempt to ship the item again:
 
 Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  In the response payload, notice that the status now states SHIPPED.
 
-<img src="https://www.dropbox.com/s/ahflcf9q1vwfaqb/Screen%20Shot%202016-08-18%20at%208.38.42%20PM.png?dl=0&raw=1"/> 
-
 Now that the item has shipped, that should have reduced our inventory count for the Javascript book to 8, as the order item specified a quantity of 2.
 
 Let's verify this:
 
-<img src="https://www.dropbox.com/s/mlo5u66gk2jl57r/Screen%20Shot%202016-08-18%20at%208.42.46%20PM.png?dl=0&raw=1"/> 
+<img src="https://www.dropbox.com/s/ahflcf9q1vwfaqb/Screen%20Shot%202016-08-18%20at%208.38.42%20PM.png?dl=0&raw=1"/> 
 
 You should notice that the inventory item is returned and that a status code of 200 is returned, and that the quantity on hand amount is set to 8 (10 - 2).  
 
+<img src="https://www.dropbox.com/s/mlo5u66gk2jl57r/Screen%20Shot%202016-08-18%20at%208.42.46%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/n2xbbp46zegp8ar/Screen%20Shot%202016-08-18%20at%208.43.48%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/p9w3pzpmy72ghxl/Screen%20Shot%202016-08-18%20at%208.44.33%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/4m8vzusd5jduz7l/Screen%20Shot%202016-08-18%20at%208.49.50%20PM.png?dl=0&raw=1"/> 
