@@ -8,6 +8,7 @@ In order to successfully follow along with this tutorial, please be sure to read
 
 This tutorial uses [Postman](https://www.getpostman.com/) to interact with the web api, however, you can choose to use whatever http communication tool that you are comfortable with.
 
+#### Customers
 To begin, let's query our current users:
 <img src="https://www.dropbox.com/s/pfbhe6g2jcssinf/Screen%20Shot%202016-08-18%20at%208.18.42%20PM.png?dl=0&raw=1"/>   
 
@@ -18,6 +19,7 @@ Let's create a new customer who we will eventually place an order on behalf of:
 
 Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the customer id that was assigned.
 
+#### Categories
 Now let's query for existing categories:
 <img src="https://www.dropbox.com/s/c9fpz6n15qqywmh/Screen%20Shot%202016-08-18%20at%208.19.44%20PM.png?dl=0&raw=1"/> 
 
@@ -25,9 +27,15 @@ You should notice that one category is returned and that a status code of 200 is
 
 
 Let's create a new category:
+
 <img src="https://www.dropbox.com/s/oq7ckrb4nbhqcg0/Screen%20Shot%202016-08-18%20at%208.20.19%20PM.png?dl=0&raw=1"/> 
 
+Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the category id that was assigned.
+
+#### Products
 <img src="https://www.dropbox.com/s/4l528dm5sgj2cz5/Screen%20Shot%202016-08-18%20at%208.20.51%20PM.png?dl=0&raw=1"/> 
+<img src="https://www.dropbox.com/s/lqqe9xx3jvc1788/Screen%20Shot%202016-08-18%20at%209.06.49%20PM.png?dl=0&raw=1"/> 
+<img src="https://www.dropbox.com/s/y81ckghq5c4ooaz/Screen%20Shot%202016-08-18%20at%209.08.36%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/vgxyquibdyqm82t/Screen%20Shot%202016-08-18%20at%208.23.19%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/62oqkg6gyubilmy/Screen%20Shot%202016-08-18%20at%208.24.11%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/nasr7wolmg0a3fe/Screen%20Shot%202016-08-18%20at%208.25.13%20PM.png?dl=0&raw=1"/> 
@@ -46,5 +54,4 @@ Let's create a new category:
 <img src="https://www.dropbox.com/s/p9w3pzpmy72ghxl/Screen%20Shot%202016-08-18%20at%208.44.33%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/4m8vzusd5jduz7l/Screen%20Shot%202016-08-18%20at%208.49.50%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/cwxfq4x790oyx1f/Screen%20Shot%202016-08-18%20at%208.50.10%20PM.png?dl=0&raw=1"/> 
-<img src="https://www.dropbox.com/s/lqqe9xx3jvc1788/Screen%20Shot%202016-08-18%20at%209.06.49%20PM.png?dl=0&raw=1"/> 
-<img src="https://www.dropbox.com/s/y81ckghq5c4ooaz/Screen%20Shot%202016-08-18%20at%209.08.36%20PM.png?dl=0&raw=1"/> 
+
