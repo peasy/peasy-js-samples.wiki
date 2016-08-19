@@ -41,10 +41,7 @@ You should notice that two categories are returned and that a status code of 200
 Let's create a new product and intentionally post an empty request body:
 <img src="https://www.dropbox.com/s/lqqe9xx3jvc1788/Screen%20Shot%202016-08-18%20at%209.06.49%20PM.png?dl=0&raw=1"/> 
 
-Notice that the response code is 400 and that we receive an array containing errors about the required values that were not supplied.  These validation rules are wired up in the [CreateProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/createProductCommand.js) exposed via the [ProductService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/productService.js).  
-
-You can learn more about business services [here](https://github.com/peasy/peasy-js/wiki/BusinessService).
-You can learn more about commands [here](https://github.com/peasy/peasy-js/wiki/Command).
+Notice that the response code is 400 and that we receive an array containing errors about the required values that were not supplied.  These validation rules are wired up in the [CreateProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/createProductCommand.js) exposed via the [ProductService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/productService.js).  You can learn more about *business services* [here](https://github.com/peasy/peasy-js/wiki/BusinessService) and more about *commands* [here](https://github.com/peasy/peasy-js/wiki/Command).
 
 Also notice that the returned error objects contain ```association``` and ```message``` values.  The association field is particularly helpful for UI consumption scenarios.
 
@@ -54,8 +51,12 @@ Now let's attempt to create a new product, supplying all of the required informa
 
 Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the product id that was assigned.
 
+**** Inventory Items
+Now let's query for existing inventory items:
 <img src="https://www.dropbox.com/s/nasr7wolmg0a3fe/Screen%20Shot%202016-08-18%20at%208.25.13%20PM.png?dl=0&raw=1"/> 
-<img src="https://www.dropbox.com/s/gfgsoax4b5rmcve/Screen%20Shot%202016-08-18%20at%208.26.32%20PM.png?dl=0&raw=1"/> 
+
+You should notice that inventory items are returned and that a status code of 200 is returned.  Make special note of the inventory item with the product id of 3.  This inventory item was created on our behalf when we created the Javascript: the good parts product.
+
 <img src="https://www.dropbox.com/s/erh57336ah3vlc1/Screen%20Shot%202016-08-18%20at%208.27.29%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/kb9og4fvecqf3ry/Screen%20Shot%202016-08-18%20at%208.31.28%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/tjdurlrkuxmjnyu/Screen%20Shot%202016-08-18%20at%208.31.50%20PM.png?dl=0&raw=1"/> 
