@@ -148,7 +148,23 @@ This version is required to update inventory, and is used in the update statemen
 Let's simulate this scenario:
 
 <img src="https://www.dropbox.com/s/g2neuxhdkb5depm/Screen%20Shot%202016-08-20%20at%207.39.30%20AM.png?dl=0&raw=1"/> 
+
+You should notice that the inventory item with a version number of *1* is returned with a status code of 200.
+
+Let's update the quantity for this item to *20*:
+
 <img src="https://www.dropbox.com/s/g85xg2k2iqrk6mj/Screen%20Shot%202016-08-20%20at%207.47.46%20AM.png?dl=0&raw=1"/> 
+
+Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of 200.  Also notice that the version has incremented from *1* to *2*.
+
+Without changing the version number, we'll now change the quantity to *13* and attempt to update the inventory item again:
+
 <img src="https://www.dropbox.com/s/1ixnlg7gcm848x1/Screen%20Shot%202016-08-20%20at%207.48.40%20AM.png?dl=0&raw=1"/> 
+
+Notice that a PUT request was made with the content type set as application/json.  However, this time we received a 409 status code and a concurrency error, stating that the item has been changed.
+
+To remedy this situation, let's update the version number to *2* and try again:
+
 <img src="https://www.dropbox.com/s/pxhxmjvljoe8441/Screen%20Shot%202016-08-20%20at%207.49.07%20AM.png?dl=0&raw=1"/>
 
+Here, we were successfully able to update the inventory item.  Take notice of the version number that has been updated from *2* to *3*.
