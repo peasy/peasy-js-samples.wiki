@@ -147,8 +147,8 @@ This version is required to update inventory, and is used in the update statemen
 
 Let's simulate this scenario:
 
-<img src="https://www.dropbox.com/s/mlo5u66gk2jl57r/Screen%20Shot%202016-08-18%20at%208.42.46%20PM.png?dl=0&raw=1"/> 
-<img src="https://www.dropbox.com/s/n2xbbp46zegp8ar/Screen%20Shot%202016-08-18%20at%208.43.48%20PM.png?dl=0&raw=1"/> 
-<img src="https://www.dropbox.com/s/p9w3pzpmy72ghxl/Screen%20Shot%202016-08-18%20at%208.44.33%20PM.png?dl=0&raw=1"/> 
-
+<img src="https://www.dropbox.com/s/g2neuxhdkb5depm/Screen%20Shot%202016-08-20%20at%207.39.30%20AM.png?dl=0&raw=1"/> 
+<img src="https://www.dropbox.com/s/g85xg2k2iqrk6mj/Screen%20Shot%202016-08-20%20at%207.47.46%20AM.png?dl=0&raw=1"/> 
+<img src="https://www.dropbox.com/s/1ixnlg7gcm848x1/Screen%20Shot%202016-08-20%20at%207.48.40%20AM.png?dl=0&raw=1"/> 
+<img src="https://www.dropbox.com/s/pxhxmjvljoe8441/Screen%20Shot%202016-08-20%20at%207.49.07%20AM.png?dl=0&raw=1"/>
 
