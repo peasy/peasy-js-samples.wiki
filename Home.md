@@ -1,170 +1,72 @@
-Application Walkthrough
+![peasy](https://www.dropbox.com/s/2yajr2x9yevvzbm/peasy3.png?dl=0&raw=1)
 
-The sample application is a ficticious order entry / inventory management system web api. 
+### Showcases a middle tier built with peasy-js.
 
-This walkthrough will cover creating a customer, category, product, and placing an order on behalf of the new customer via the api. Further, you will ship an order and see how it affects inventory as well.  Along the way, you will see the peasy-js validation rules engine in action and how you can use concurrency techniques within your middle tier.
+A full implementation of a middle tier built using the [peasy-js framework](https://github.com/peasy/peasy-js) and consumed by nodejs can be found here.  You can clone the repo (```git clone https://github.com/peasy/peasy-js-samples.git```) or download the entire solution as a [zip](https://github.com/peasy/peasy-js-samples/archive/master.zip).
 
-In order to successfully follow along with this tutorial, please be sure to read [running the application] (https://github.com/peasy/peasy-js-samples#running-the-application).
+The sample application is a ficticious order entry / inventory management system web api.  All efforts were made to keep this application as simple as possible to keep the focus on how a middle tier is written with peasy-js and consumed by multiple clients (client and server).
 
-This tutorial uses [Postman](https://www.getpostman.com/) to interact with the web api, however, you can choose to use whatever http communication tool that you are comfortable with.
+By default, this project is configured to use in-memory implementations of the [data proxies](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  However, there is a multitude of configuration possibilities.  The [configurations](https://github.com/peasy/peasy-js-samples#configurations) section provides details on setting up many potential configurations.
 
-#### Customers
-To begin, let's query our current users:
+### Requirements
 
-<img src="https://www.dropbox.com/s/pfbhe6g2jcssinf/Screen%20Shot%202016-08-18%20at%208.18.42%20PM.png?dl=0&raw=1"/>   
+1. [nodejs](https://nodejs.org/) - this application is a nodejs application and requires nodejs to be installed.
+2. [postman](https://www.getpostman.com/), [fiddler](https://www.telerik.com/download/fiddler), [cURL](https://curl.haxx.se/download.html), or similar - these tools help to facilitate hitting http endpoints.
+3. [mongodb](https://www.mongodb.com/) (optional) - this application by default is configured to work with in-memory data proxies, however, you can easily swap data proxies to interact with a mongodb instance if desired. See [Mongodb Configuration] (https://github.com/peasy/peasy-js-samples/blob/master/README.md#mongodb-configuration) for more details.
 
-You should notice that one customer is returned and that a status code of 200 is returned.
+### Running the application
 
-Let's create a new customer who we will eventually place an order on behalf of:
+From a command line, navigate to the peasy-js-samples directory and run:
 
-<img src="https://www.dropbox.com/s/wi19y15nl6ygw68/Screen%20Shot%202016-08-18%20at%208.19.24%20PM.png?dl=0&raw=1"/> 
+1. ``` npm install ```
+2. ```node index.js```
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the customer id that was assigned.
+### Testing out the application
 
-#### Categories
-Now let's query for existing categories:
+With the application up and running you can navigate to the following urls:
 
-<img src="https://www.dropbox.com/s/c9fpz6n15qqywmh/Screen%20Shot%202016-08-18%20at%208.19.44%20PM.png?dl=0&raw=1"/> 
+* [http://localhost:3000/customers](http://localhost:3000/customers)
+* [http://localhost:3000/orders](http://localhost:3000/orders)
+* [http://localhost:3000/orderitems](http://localhost:3000/orderitems)
+* [http://localhost:3000/products](http://localhost:3000/products)
+* [http://localhost:3000/categories](http://localhost:3000/categories)
+* [http://localhost:3000/inventoryitems](http://localhost:3000/inventoryitems)
 
-You should notice that two categories are returned and that a status code of 200 is returned.
+### Application Walkthrough
 
+This walkthrough will cover creating a customer, category, product, and placing an order on behalf of the new customer.  Further, you will ship an order and see how it affects inventory as well.
 
-Let's create a new category:
 
-<img src="https://www.dropbox.com/s/oq7ckrb4nbhqcg0/Screen%20Shot%202016-08-18%20at%208.20.19%20PM.png?dl=0&raw=1"/> 
+### Mongodb Configuration
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the category id that was assigned.
+The sample applications can be configured to interact with a mongodb database.  With mongodb installed and running, here are the steps to setup the application to interact with it:
 
-#### Products
-Now let's query for existing products:
+1.) Navigate to ```wireUpRoutes.js``` in the root of the application
 
-<img src="https://www.dropbox.com/s/4l528dm5sgj2cz5/Screen%20Shot%202016-08-18%20at%208.20.51%20PM.png?dl=0&raw=1"/>
+2.) Locate and *comment* out the following line: 
+```javascript 
+var proxyFactory = require('./data_proxies/in-memory/inMemoryDataProxyFactory');
+```
 
-You should notice that two categories are returned and that a status code of 200 is returned.
- 
-Let's create a new product and intentionally post an empty request body:
+3.) Locate and *uncomment* the following line:
+```javascript
+var proxyFactory = require('./data_proxies/mongo/mongoDataProxyFactory');
+```
 
-<img src="https://www.dropbox.com/s/lqqe9xx3jvc1788/Screen%20Shot%202016-08-18%20at%209.06.49%20PM.png?dl=0&raw=1"/> 
+Here is what you should have:
 
-Notice that the response code is 400 and that we receive an array containing errors about the required values that were not supplied.  These validation rules are wired up in the [CreateProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/createProductCommand.js) exposed via the [ProductService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/productService.js).  You can learn more about *business services* [here](https://github.com/peasy/peasy-js/wiki/BusinessService) and more about *commands* [here](https://github.com/peasy/peasy-js/wiki/Command).
+<img src="https://www.dropbox.com/s/wi7uskhfhnj23xc/Screen%20Shot%202016-08-18%20at%203.05.52%20PM.png?dl=0&raw=1" width=600 />
 
-Also notice that the returned error objects contain ```association``` and ```message``` values.  The association field is particularly helpful for UI consumption scenarios.
+4.) Restart the application to ensure that the new proxies are consumed
 
-Now let's attempt to create a new product, supplying all of the required information:
+5.) Test the app according to [these](https://github.com/peasy/peasy-js-samples/blob/master/README.md#testing-out-the-application) steps 
 
-<img src="https://www.dropbox.com/s/62oqkg6gyubilmy/Screen%20Shot%202016-08-18%20at%208.24.11%20PM.png?dl=0&raw=1"/> 
+### Running the unit tests
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the product id that was assigned.
+### Videos
 
-Finally, let's delete a product that is no longer needed:
+Coming soon ...
 
-<img src="https://www.dropbox.com/s/cwxfq4x790oyx1f/Screen%20Shot%202016-08-18%20at%208.50.10%20PM.png?dl=0&raw=1"/> 
+### Solution and Project Structure
 
-Notice that a DELETE request was made and resulted with a status code of 204.
-
-#### Inventory Items
-Now let's query for existing inventory items:
-
-<img src="https://www.dropbox.com/s/nasr7wolmg0a3fe/Screen%20Shot%202016-08-18%20at%208.25.13%20PM.png?dl=0&raw=1"/> 
-
-You should notice that inventory items are returned and that a status code of 200 is returned.  
-
-Make special note of the inventory item with the product id of 3.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product.
-
-#### Orders
-Now let's create a new order on behalf of our new customer:
-
-<img src="https://www.dropbox.com/s/erh57336ah3vlc1/Screen%20Shot%202016-08-18%20at%208.27.29%20PM.png?dl=0&raw=1"/> 
-
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the order id that was assigned.
-
-Now let's add an order item specifying our new product (Javascript: the good parts) to the order:
-
-<img src="https://www.dropbox.com/s/kb9og4fvecqf3ry/Screen%20Shot%202016-08-18%20at%208.31.28%20PM.png?dl=0&raw=1"/> 
-
-Notice that a POST request was made with the content type set as application/json.  The [OrderItemService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js) has been wired up with [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) associated with the insert that ensures that the order item's amount == the product price * quantity.  Therefore, because we specified an amount of *51*, we received a 400 status code and a validation error in our response payload.
-
-Let's correct our mistake and attempt to create the order item again:
-
-<img src="https://www.dropbox.com/s/tjdurlrkuxmjnyu/Screen%20Shot%202016-08-18%20at%208.31.50%20PM.png?dl=0&raw=1"/> 
-
-Notice that the request resulted with a status code of 201.  Make note of the order item id that was assigned.
-
-Now let's submit the order item, which indicates that it is ready to be shipped:
-
-<img src="https://www.dropbox.com/s/3mxi2dvw6si6fkc/Screen%20Shot%202016-08-18%20at%208.33.23%20PM.png?dl=0&raw=1"/> 
-
-Here a POST request was made with the content type set as application/json.  This may be confusing, as what we are really doing is moving order item from a PENDING state to a SUBMITTED state.  This move operation is really more of an [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call) invocation, which goes against the grain of a RESTFul design.  
-
-However, due to security reasons, it makes the most sense to expose the submission action as a POST against an order item.
-
-Now that we've posted the order item, let's go ahead and ship it:
-<img src="https://www.dropbox.com/s/tja1xyzfl07nbp9/Screen%20Shot%202016-08-18%20at%208.34.54%20PM.png?dl=0&raw=1"/> 
-
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  However, this time the status is set to BACKORDERED.  This is because we never updated the inventory quantity for the "Javascript: the good parts" product.
-
-Let's do that now:
-
-<img src="https://www.dropbox.com/s/yxksysa27oezazt/Screen%20Shot%202016-08-18%20at%208.37.51%20PM.png?dl=0&raw=1"/> 
-
-In this update, we set the inventory quantity of the "Javascript: the good parts" to *10*.  Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of 200.
-
-Now that the inventory has been updated, let's attempt to ship the item again:
-
-<img src="https://www.dropbox.com/s/74p7mgb6a9aejbp/Screen%20Shot%202016-08-18%20at%208.38.18%20PM.png?dl=0&raw=1"/> 
-
-Notice that a POST request was made with the content type set as application/json and that the request resulted with a status code of 201.  In the response payload, notice that the status is now SHIPPED.
-
-Now that the item has shipped, that should have reduced our inventory count for the Javascript book to 8, as the order item specified a quantity of 2.
-
-Let's verify this:
-
-<img src="https://www.dropbox.com/s/ahflcf9q1vwfaqb/Screen%20Shot%202016-08-18%20at%208.38.42%20PM.png?dl=0&raw=1"/> 
-
-You should notice that the inventory item is returned and that a status code of 200 is returned, and that the *quantity on hand* amount is set to *8* (10 - 2).  Also take note of the version number, which was updated from *2* to *3*.
-
-#### Concurrency and payload versioning
-
-This application was developed with concurrency in mind, and follows the last-write-wins approach on a *field* level.  That stated, this api allows updates to entities on the individual field level for the majority of the entities.
-
-Let's take a look by querying for product id:
-
-<img src="https://www.dropbox.com/s/sirfcoyezkff02n/Screen%20Shot%202016-08-19%20at%201.31.37%20PM.png?dl=0&raw=1"/>
-
-Now let's update the name field for the product:
-
-<img src="https://www.dropbox.com/s/hmlh85dht2brlwu/Screen%20Shot%202016-08-19%20at%201.32.11%20PM.png?dl=0&raw=1"/>
-
-In this example, having specified only the name value results in only updating the name, leaving the other values in tact.
-
-<img src="https://www.dropbox.com/s/8vun1bixq4ckjt2/Screen%20Shot%202016-08-19%20at%201.32.40%20PM.png?dl=0&raw=1"/>
-
-The single field update approach allows users to modify the same entity at the same time without clobbering each others changes by performing full entity replacement.
-
-However, a full entity replacement is needed.  This is particularly true of inventory items in the application, as the only real data that matters is the quantity on hand.  To prevent users and the application from making decisions on modifying the quantity on hand field, we introduce a version.  
-
-This version is required to update inventory, and is used in the update statement.  The only way that the inventory can be updated is if the supplied version matches that found in the database.  If the supplied version does not match that found in the database, a concurrency exception is thrown, and the user/application is forced to refresh and recalculate the quantity on hand value based on the current value in the database.
-
-Let's simulate this scenario:
-
-<img src="https://www.dropbox.com/s/g2neuxhdkb5depm/Screen%20Shot%202016-08-20%20at%207.39.30%20AM.png?dl=0&raw=1"/> 
-
-You should notice that the inventory item with a version number of *1* is returned with a status code of 200.
-
-Let's update the quantity for this item to *20*:
-
-<img src="https://www.dropbox.com/s/g85xg2k2iqrk6mj/Screen%20Shot%202016-08-20%20at%207.47.46%20AM.png?dl=0&raw=1"/> 
-
-Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of 200.  Also notice that the version has incremented from *1* to *2*.
-
-Without changing the version number, we'll now change the quantity to *13* and attempt to update the inventory item again:
-
-<img src="https://www.dropbox.com/s/1ixnlg7gcm848x1/Screen%20Shot%202016-08-20%20at%207.48.40%20AM.png?dl=0&raw=1"/> 
-
-Notice that a PUT request was made with the content type set as application/json.  However, this time we received a 409 status code and a concurrency error, stating that the item has been changed.
-
-To remedy this situation, let's update the version number to *2* and try again:
-
-<img src="https://www.dropbox.com/s/pxhxmjvljoe8441/Screen%20Shot%202016-08-20%20at%207.49.07%20AM.png?dl=0&raw=1"/>
-
-Here, we were successfully able to update the inventory item.  Take notice of the version number that has been updated from *2* to *3*.
+An overview of the solution and all of the projects can be viewed [here](https://github.com/peasy/peasy-js-samples/wiki/Solution-and-project-structure).
