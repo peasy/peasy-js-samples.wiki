@@ -16,12 +16,14 @@ To begin, let's query our current users:
 You should notice that one customer is returned and that a status code of 200 is returned.
 
 Let's create a new customer who we will eventually place an order on behalf of:
+
 <img src="https://www.dropbox.com/s/wi19y15nl6ygw68/Screen%20Shot%202016-08-18%20at%208.19.24%20PM.png?dl=0&raw=1"/> 
 
 Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the customer id that was assigned.
 
 #### Categories
 Now let's query for existing categories:
+
 <img src="https://www.dropbox.com/s/c9fpz6n15qqywmh/Screen%20Shot%202016-08-18%20at%208.19.44%20PM.png?dl=0&raw=1"/> 
 
 You should notice that two categories are returned and that a status code of 200 is returned.
@@ -35,11 +37,13 @@ Notice that a POST request was made with the content type set as application/jso
 
 #### Products
 Now let's query for existing products:
+
 <img src="https://www.dropbox.com/s/4l528dm5sgj2cz5/Screen%20Shot%202016-08-18%20at%208.20.51%20PM.png?dl=0&raw=1"/>
 
 You should notice that two categories are returned and that a status code of 200 is returned.
  
 Let's create a new product and intentionally post an empty request body:
+
 <img src="https://www.dropbox.com/s/lqqe9xx3jvc1788/Screen%20Shot%202016-08-18%20at%209.06.49%20PM.png?dl=0&raw=1"/> 
 
 Notice that the response code is 400 and that we receive an array containing errors about the required values that were not supplied.  These validation rules are wired up in the [CreateProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/createProductCommand.js) exposed via the [ProductService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/productService.js).  You can learn more about *business services* [here](https://github.com/peasy/peasy-js/wiki/BusinessService) and more about *commands* [here](https://github.com/peasy/peasy-js/wiki/Command).
@@ -60,6 +64,7 @@ Notice that a DELETE request was made and resulted with a status code of 204.
 
 #### Inventory Items
 Now let's query for existing inventory items:
+
 <img src="https://www.dropbox.com/s/nasr7wolmg0a3fe/Screen%20Shot%202016-08-18%20at%208.25.13%20PM.png?dl=0&raw=1"/> 
 
 You should notice that inventory items are returned and that a status code of 200 is returned.  
@@ -68,21 +73,25 @@ Make special note of the inventory item with the product id of 3.  This inventor
 
 #### Orders
 Now let's create a new order on behalf of our new customer:
+
 <img src="https://www.dropbox.com/s/erh57336ah3vlc1/Screen%20Shot%202016-08-18%20at%208.27.29%20PM.png?dl=0&raw=1"/> 
 
 Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the order id that was assigned.
 
 Now let's add an order item specifying our new product (Javascript: the good parts) to the order:
+
 <img src="https://www.dropbox.com/s/kb9og4fvecqf3ry/Screen%20Shot%202016-08-18%20at%208.31.28%20PM.png?dl=0&raw=1"/> 
 
 Notice that a POST request was made with the content type set as application/json.  The [OrderItemService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js) has been wired up with [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) associated with the insert that ensures that the order item's amount == the product price * quantity.  Therefore, because we specified an amount of *51*, we received a 400 status code and a validation error in our response payload.
 
 Let's correct our mistake and attempt to create the order item again:
+
 <img src="https://www.dropbox.com/s/tjdurlrkuxmjnyu/Screen%20Shot%202016-08-18%20at%208.31.50%20PM.png?dl=0&raw=1"/> 
 
 Notice that the request resulted with a status code of 201.  Make note of the order item id that was assigned.
 
 Now let's submit the order item, which indicates that it is ready to be shipped:
+
 <img src="https://www.dropbox.com/s/3mxi2dvw6si6fkc/Screen%20Shot%202016-08-18%20at%208.33.23%20PM.png?dl=0&raw=1"/> 
 
 Here a POST request was made with the content type set as application/json.  This may be confusing, as what we are really doing is moving order item from a PENDING state to a SUBMITTED state.  This move operation is really more of an RPC action, which goes against the grain of a RESTFul design.  However, due to security reasons, it makes most sense to expose the submission action as a POST against a order item.
@@ -117,6 +126,7 @@ You should notice that the inventory item is returned and that a status code of 
 This application was developed with concurrency in mind, and follows the last-write-wins approach on a *field* level.  That stated, this api allows updates to entities on the individual field level for the majority of the entities.
 
 Let's take a look by querying for product id:
+
 <img src="https://www.dropbox.com/s/sirfcoyezkff02n/Screen%20Shot%202016-08-19%20at%201.31.37%20PM.png?dl=0&raw=1"/>
 
 Now let's update the name field for the product:
