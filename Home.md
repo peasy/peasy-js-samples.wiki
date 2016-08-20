@@ -94,24 +94,26 @@ Now let's submit the order item, which indicates that it is ready to be shipped:
 
 <img src="https://www.dropbox.com/s/3mxi2dvw6si6fkc/Screen%20Shot%202016-08-18%20at%208.33.23%20PM.png?dl=0&raw=1"/> 
 
-Here a POST request was made with the content type set as application/json.  This may be confusing, as what we are really doing is moving order item from a PENDING state to a SUBMITTED state.  This move operation is really more of an RPC action, which goes against the grain of a RESTFul design.  However, due to security reasons, it makes most sense to expose the submission action as a POST against a order item.
+Here a POST request was made with the content type set as application/json.  This may be confusing, as what we are really doing is moving order item from a PENDING state to a SUBMITTED state.  This move operation is really more of an [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call) invocation, which goes against the grain of a RESTFul design.  
+
+However, due to security reasons, it makes the most sense to expose the submission action as a POST against an order item.
 
 Now that we've posted the order item, let's go ahead and ship it:
 <img src="https://www.dropbox.com/s/tja1xyzfl07nbp9/Screen%20Shot%202016-08-18%20at%208.34.54%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  However, notice that the status is set to BACKORDERED.  This is because we never updated the inventory quantity for the "Javascript: the good parts" product.
+Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  However, this time the status is set to BACKORDERED.  This is because we never updated the inventory quantity for the "Javascript: the good parts" product.
 
 Let's do that now:
 
 <img src="https://www.dropbox.com/s/yxksysa27oezazt/Screen%20Shot%202016-08-18%20at%208.37.51%20PM.png?dl=0&raw=1"/> 
 
-In this update, we set the inventory quantity of the "Javascript: the good parts" to *10*.  Notice that a PUT request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 200.
+In this update, we set the inventory quantity of the "Javascript: the good parts" to *10*.  Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of 200.
 
 Now that the inventory has been updated, let's attempt to ship the item again:
 
 <img src="https://www.dropbox.com/s/74p7mgb6a9aejbp/Screen%20Shot%202016-08-18%20at%208.38.18%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  In the response payload, notice that the status now states SHIPPED.
+Notice that a POST request was made with the content type set as application/json and that the request resulted with a status code of 201.  In the response payload, notice that the status is now SHIPPED.
 
 Now that the item has shipped, that should have reduced our inventory count for the Javascript book to 8, as the order item specified a quantity of 2.
 
@@ -119,7 +121,7 @@ Let's verify this:
 
 <img src="https://www.dropbox.com/s/ahflcf9q1vwfaqb/Screen%20Shot%202016-08-18%20at%208.38.42%20PM.png?dl=0&raw=1"/> 
 
-You should notice that the inventory item is returned and that a status code of 200 is returned, and that the quantity on hand amount is set to 8 (10 - 2).  Also take note of the version number, which was updated from *2* to *3*.
+You should notice that the inventory item is returned and that a status code of 200 is returned, and that the *quantity on hand* amount is set to *8* (10 - 2).  Also take note of the version number, which was updated from *2* to *3*.
 
 #### Concurrency and payload versioning
 
@@ -132,8 +134,18 @@ Let's take a look by querying for product id:
 Now let's update the name field for the product:
 
 <img src="https://www.dropbox.com/s/hmlh85dht2brlwu/Screen%20Shot%202016-08-19%20at%201.32.11%20PM.png?dl=0&raw=1"/>
+
+In this example, having specified only the name value results in only updating the name, leaving the other values in tact.
+
 <img src="https://www.dropbox.com/s/8vun1bixq4ckjt2/Screen%20Shot%202016-08-19%20at%201.32.40%20PM.png?dl=0&raw=1"/>
 
+The single field update approach allows users to modify the same entity at the same time without clobbering each others changes by performing full entity replacement.
+
+However, a full entity replacement is needed.  This is particularly true of inventory items in the application, as the only real data that matters is the quantity on hand.  To prevent users and the application from making decisions on modifying the quantity on hand field, we introduce a version.  
+
+This version is required to update inventory, and is used in the update statement.  The only way that the inventory can be updated is if the supplied version matches that found in the database.  If the supplied version does not match that found in the database, a concurrency exception is thrown, and the user/application is forced to refresh and recalculate the quantity on hand value based on the current value in the database.
+
+Let's simulate this scenario:
 
 <img src="https://www.dropbox.com/s/mlo5u66gk2jl57r/Screen%20Shot%202016-08-18%20at%208.42.46%20PM.png?dl=0&raw=1"/> 
 <img src="https://www.dropbox.com/s/n2xbbp46zegp8ar/Screen%20Shot%202016-08-18%20at%208.43.48%20PM.png?dl=0&raw=1"/> 
