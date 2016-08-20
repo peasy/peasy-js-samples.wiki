@@ -10,6 +10,7 @@ This tutorial uses [Postman](https://www.getpostman.com/) to interact with the w
 
 #### Customers
 To begin, let's query our current users:
+
 <img src="https://www.dropbox.com/s/pfbhe6g2jcssinf/Screen%20Shot%202016-08-18%20at%208.18.42%20PM.png?dl=0&raw=1"/>   
 
 You should notice that one customer is returned and that a status code of 200 is returned.
