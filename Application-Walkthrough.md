@@ -1,6 +1,4 @@
-Application Walkthrough
-
-The sample application is a ficticious order entry / inventory management system web api. 
+This sample application is a fictitious order entry / inventory management system web api. 
 
 This walkthrough will cover creating a customer, category, product, and placing an order on behalf of the new customer via the api. Further, you will ship an order and see how it affects inventory as well.  Along the way, you will see the peasy-js validation rules engine in action and how you can use concurrency techniques within your middle tier.
 
