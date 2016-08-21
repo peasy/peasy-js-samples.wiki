@@ -86,7 +86,7 @@ Now let's add an order item specifying our new product ("Javascript: the good pa
 
 Notice that a POST request was made with the content type set as *application/json*.  The [OrderItemService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js) has been wired up with [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) associated with the insert that ensure that the order item's amount == the product price * quantity as well as a price validation that matches the current product price in our data store.
 
-Therefore, because we specified an *amount* of *15* and a *price* of 10, we received a 400 status code along with two validation errors in our response payload.
+Therefore, because we specified an *amount* of *15* and a *price* of *10*, we received a 400 status code along with two validation errors in our response payload.
 
 Let's correct our mistakes and attempt to create the order item again:
 
@@ -98,9 +98,9 @@ Now let's submit the order item, which indicates that it is ready to be shipped:
 
 <img src="https://www.dropbox.com/s/3mxi2dvw6si6fkc/Screen%20Shot%202016-08-18%20at%208.33.23%20PM.png?dl=0&raw=1"/> 
 
-Here a POST request was made with the content type set as application/json.  This may be confusing, as what we are really doing is moving order item from a PENDING state to a SUBMITTED state.  This move operation is really more of an [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call) invocation, which goes against the grain of a RESTFul design.  
+Here a POST request was made with the content type set as *application/json*.  This may be confusing, as what we are really doing is moving the order item from a PENDING state to a SUBMITTED state.  This change-state operation is really more of an [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call) invocation, which often conflicts with RESTFul design.  
 
-However, due to security reasons, it makes the most sense to expose the submission action as a POST against an order item.
+While there are many ways to design around these types of design dilemmas, in this case it made the most sense to expose the submission action as a POST against an order item.  You can view the *SubmitCommand* exposed via the *OrderItemService* [here](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js). 
 
 Now that we've posted the order item, let's go ahead and ship it:
 <img src="https://www.dropbox.com/s/tja1xyzfl07nbp9/Screen%20Shot%202016-08-18%20at%208.34.54%20PM.png?dl=0&raw=1"/> 
@@ -117,15 +117,15 @@ Now that the inventory has been updated, let's attempt to ship the item again:
 
 <img src="https://www.dropbox.com/s/74p7mgb6a9aejbp/Screen%20Shot%202016-08-18%20at%208.38.18%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json and that the request resulted with a status code of 201.  In the response payload, notice that the status is now SHIPPED.
+Notice that a POST request was made with the content type set as *application/json* responding with a status code of 201.  In the response payload, notice that the status is now SHIPPED.
 
-Now that the item has shipped, that should have reduced our inventory count for the Javascript book to 8, as the order item specified a quantity of 2.
+Now that the item has shipped, that should have reduced our inventory count for the "Javascript: the good parts" product to *8*, as the order item specified a *quantity* of *2*.
 
 Let's verify this:
 
 <img src="https://www.dropbox.com/s/ahflcf9q1vwfaqb/Screen%20Shot%202016-08-18%20at%208.38.42%20PM.png?dl=0&raw=1"/> 
 
-You should notice that the inventory item is returned and that a status code of 200 is returned, and that the *quantity on hand* amount is set to *8* (10 - 2).  Also take note of the version number, which was updated from *2* to *3*.
+You should notice that the inventory item is returned with a status code of 200, and that the *quantityOnHand* amount is set to *8 (10 - 2)*.  Also take note of the *version* number, which was updated from *2* to *3*.
 
 #### Concurrency and payload versioning
 
