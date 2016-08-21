@@ -84,7 +84,7 @@ Now let's add an order item specifying our new product ("Javascript: the good pa
 
 <img src="https://www.dropbox.com/s/qikhd9thbxheqjt/Screen%20Shot%202016-08-21%20at%205.02.10%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as *application/json*.  The [OrderItemService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js) has been wired up with [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) associated with the insert that ensures that the order item's amount == the product price * quantity.  In addition, a business rule was wired up to ensure that the specified price matches the current product price in our data store.
+Notice that a POST request was made with the content type set as *application/json*.  The [OrderItemService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js) has been wired up with [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) associated with the insert that ensure that the order item's amount == the product price * quantity as well as a price validation that matches the current product price in our data store.
 
 Therefore, because we specified an *amount* of *15* and a *price* of 10, we received a 400 status code along with two validation errors in our response payload.
 
