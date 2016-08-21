@@ -13,7 +13,7 @@ To begin, let's query our current customers:
 
 <img src="https://www.dropbox.com/s/pfbhe6g2jcssinf/Screen%20Shot%202016-08-18%20at%208.18.42%20PM.png?dl=0&raw=1"/>   
 
-You should notice that one customer is returned with a status code of 200.
+You should notice that one customer is returned with a status code of *200*.
 
 Let's create a new customer who we will eventually place an order on behalf of:
 
@@ -26,7 +26,7 @@ Now let's query for existing categories:
 
 <img src="https://www.dropbox.com/s/c9fpz6n15qqywmh/Screen%20Shot%202016-08-18%20at%208.19.44%20PM.png?dl=0&raw=1"/> 
 
-You should notice that two categories are returned with a status code of 200.
+You should notice that two categories are returned with a status code of *200*.
 
 
 Let's create a new category:
@@ -40,7 +40,7 @@ Now let's query for existing products:
 
 <img src="https://www.dropbox.com/s/4l528dm5sgj2cz5/Screen%20Shot%202016-08-18%20at%208.20.51%20PM.png?dl=0&raw=1"/>
 
-You should notice that two products are returned with a status code of 200.
+You should notice that two products are returned with a status code of *200*.
  
 Let's create a new product and intentionally POST an empty request body:
 
@@ -62,14 +62,14 @@ Finally, let's delete a product that is no longer needed:
 
 <img src="https://www.dropbox.com/s/cwxfq4x790oyx1f/Screen%20Shot%202016-08-18%20at%208.50.10%20PM.png?dl=0&raw=1"/> 
 
-Notice that a DELETE request was made and resulted with a status code of 204.
+Notice that a DELETE request was made and resulted with a status code of *204*.
 
 #### Inventory Items
 Now let's query for existing inventory items:
 
 <img src="https://www.dropbox.com/s/nasr7wolmg0a3fe/Screen%20Shot%202016-08-18%20at%208.25.13%20PM.png?dl=0&raw=1"/> 
 
-You should notice that inventory items are returned with a status code of 200.  
+You should notice that inventory items are returned with a status code of *200*.  
 
 Make special note of the inventory item with the product id of *3*.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product.
 
@@ -86,13 +86,13 @@ Now let's add an order item specifying our new product ("Javascript: the good pa
 
 Notice that a POST request was made with the content type set as *application/json*.  The [OrderItemService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js) has been wired up with [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) associated with the insert that ensure that the order item's amount == the product price * quantity as well as a price validation that matches the current product price in our data store.
 
-Therefore, because we specified an *amount* of *15* and a *price* of *10*, we received a 400 status code along with two validation errors in our response payload.
+Therefore, because we specified an *amount* of *15* and a *price* of *10*, we received a *400* status code along with two validation errors in our response payload.
 
 Let's correct our mistakes and attempt to create the order item again:
 
 <img src="https://www.dropbox.com/s/tjdurlrkuxmjnyu/Screen%20Shot%202016-08-18%20at%208.31.50%20PM.png?dl=0&raw=1"/> 
 
-Notice that the request resulted with a status code of 201.  Make note of the order item id that was assigned.
+Notice that the request resulted with a status code of *201*.  Make note of the order item id that was assigned.
 
 Now let's submit the order item, which indicates that it is ready to be shipped:
 
@@ -105,19 +105,19 @@ While there are many ways to design around these types of design dilemmas, in th
 Now that we've posted the order item, let's go ahead and ship it:
 <img src="https://www.dropbox.com/s/tja1xyzfl07nbp9/Screen%20Shot%202016-08-18%20at%208.34.54%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  However, this time the status is set to BACKORDERED.  This is because we never updated the inventory quantity for the "Javascript: the good parts" product.
+Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of *201*.  However, this time the status is set to BACKORDERED.  This is because we never updated the inventory quantity for the "Javascript: the good parts" product.
 
 Let's do that now:
 
 <img src="https://www.dropbox.com/s/yxksysa27oezazt/Screen%20Shot%202016-08-18%20at%208.37.51%20PM.png?dl=0&raw=1"/> 
 
-In this update, we set the inventory quantity of the "Javascript: the good parts" to *10*.  Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of 200.
+In this update, we set the inventory quantity of the "Javascript: the good parts" to *10*.  Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of *200*.
 
 Now that the inventory has been updated, let's attempt to ship the item again:
 
 <img src="https://www.dropbox.com/s/74p7mgb6a9aejbp/Screen%20Shot%202016-08-18%20at%208.38.18%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as *application/json* responding with a status code of 201.  In the response payload, notice that the status is now SHIPPED.
+Notice that a POST request was made with the content type set as *application/json* responding with a status code of *201*.  In the response payload, notice that the status is now SHIPPED.
 
 Now that the item has shipped, that should have reduced our inventory count for the "Javascript: the good parts" product to *8*, as the order item specified a *quantity* of *2*.
 
@@ -125,7 +125,7 @@ Let's verify this:
 
 <img src="https://www.dropbox.com/s/ahflcf9q1vwfaqb/Screen%20Shot%202016-08-18%20at%208.38.42%20PM.png?dl=0&raw=1"/> 
 
-You should notice that the inventory item is returned with a status code of 200, and that the *quantityOnHand* amount is set to *8 (10 - 2)*.  Also take note of the *version* number, which was updated from *2* to *3*.
+You should notice that the inventory item is returned with a status code of *200*, and that the *quantityOnHand* amount is set to *8 (10 - 2)*.  Also take note of the *version* number, which was updated from *2* to *3*.
 
 #### Concurrency and payload versioning
 
@@ -153,19 +153,19 @@ Let's simulate this scenario:
 
 <img src="https://www.dropbox.com/s/g2neuxhdkb5depm/Screen%20Shot%202016-08-20%20at%207.39.30%20AM.png?dl=0&raw=1"/> 
 
-You should notice that the inventory item with a version number of *1* is returned with a status code of 200.
+You should notice that the inventory item with a version number of *1* is returned with a status code of *200*.
 
 Let's update the quantity for this item to *20*:
 
 <img src="https://www.dropbox.com/s/g85xg2k2iqrk6mj/Screen%20Shot%202016-08-20%20at%207.47.46%20AM.png?dl=0&raw=1"/> 
 
-Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of 200.  Also notice that the version has incremented from *1* to *2*.
+Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of *200*.  Also notice that the version has incremented from *1* to *2*.
 
 Without changing the version number, we'll now change the quantity to *13* and attempt to update the inventory item again:
 
 <img src="https://www.dropbox.com/s/1ixnlg7gcm848x1/Screen%20Shot%202016-08-20%20at%207.48.40%20AM.png?dl=0&raw=1"/> 
 
-Notice that a PUT request was made with the content type set as application/json.  However, this time we received a 409 status code and a concurrency error, stating that the item has been changed.
+Notice that a PUT request was made with the content type set as application/json.  However, this time we received a *409* status code and a concurrency error, stating that the item has been changed.
 
 To remedy this situation, let's update the version number to *2* and try again:
 
