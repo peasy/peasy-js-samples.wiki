@@ -9,44 +9,46 @@ In order to successfully follow along with this tutorial, please be sure to read
 This tutorial uses [Postman](https://www.getpostman.com/) to interact with the web api, however, you can choose to use whatever http communication tool that you are comfortable with.
 
 #### Customers
-To begin, let's query our current users:
+To begin, let's query our current customers:
 
 <img src="https://www.dropbox.com/s/pfbhe6g2jcssinf/Screen%20Shot%202016-08-18%20at%208.18.42%20PM.png?dl=0&raw=1"/>   
 
-You should notice that one customer is returned and that a status code of 200 is returned.
+You should notice that one customer is returned with a status code of 200.
 
 Let's create a new customer who we will eventually place an order on behalf of:
 
 <img src="https://www.dropbox.com/s/wi19y15nl6ygw68/Screen%20Shot%202016-08-18%20at%208.19.24%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the customer id that was assigned.
+Notice that a POST request was made with the content type set as *application/json*.  Further, notice that the request resulted with a status code of *201*.  Make note of the customer id that was assigned.
 
 #### Categories
 Now let's query for existing categories:
 
 <img src="https://www.dropbox.com/s/c9fpz6n15qqywmh/Screen%20Shot%202016-08-18%20at%208.19.44%20PM.png?dl=0&raw=1"/> 
 
-You should notice that two categories are returned and that a status code of 200 is returned.
+You should notice that two categories are returned with a status code of 200.
 
 
 Let's create a new category:
 
 <img src="https://www.dropbox.com/s/oq7ckrb4nbhqcg0/Screen%20Shot%202016-08-18%20at%208.20.19%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the category id that was assigned.
+Notice that a POST request was made with the content type set as *application/json*.  Further, notice that the request resulted with a status code of *201*.  Make note of the category id that was assigned.
 
 #### Products
 Now let's query for existing products:
 
 <img src="https://www.dropbox.com/s/4l528dm5sgj2cz5/Screen%20Shot%202016-08-18%20at%208.20.51%20PM.png?dl=0&raw=1"/>
 
-You should notice that two categories are returned and that a status code of 200 is returned.
+You should notice that two products are returned with a status code of 200.
  
-Let's create a new product and intentionally post an empty request body:
+Let's create a new product and intentionally POST an empty request body:
 
 <img src="https://www.dropbox.com/s/lqqe9xx3jvc1788/Screen%20Shot%202016-08-18%20at%209.06.49%20PM.png?dl=0&raw=1"/> 
 
-Notice that the response code is 400 and that we receive an array containing errors about the required values that were not supplied.  These validation rules are wired up in the [CreateProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/createProductCommand.js) exposed via the [ProductService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/productService.js).  You can learn more about *business services* [here](https://github.com/peasy/peasy-js/wiki/BusinessService) and more about *commands* [here](https://github.com/peasy/peasy-js/wiki/Command).
+Notice that the response code is 400 and that we receive an array of validation errors.  The validation rules responsible for the errors are wired up in the [CreateProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/createProductCommand.js) exposed via the [ProductService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/productService.js).  
+
+You can learn more about *business services* [here](https://github.com/peasy/peasy-js/wiki/BusinessService) and more about *commands* [here](https://github.com/peasy/peasy-js/wiki/Command).
 
 Also notice that the returned error objects contain ```association``` and ```message``` values.  The association field is particularly helpful for UI consumption scenarios.
 
@@ -54,7 +56,7 @@ Now let's attempt to create a new product, supplying all of the required informa
 
 <img src="https://www.dropbox.com/s/62oqkg6gyubilmy/Screen%20Shot%202016-08-18%20at%208.24.11%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the product id that was assigned.
+Notice that a POST request was made with the content type set as *application/json*.  Further, notice that the request resulted with a status code of *201*.  Make note of the product id that was assigned.
 
 Finally, let's delete a product that is no longer needed:
 
@@ -67,24 +69,26 @@ Now let's query for existing inventory items:
 
 <img src="https://www.dropbox.com/s/nasr7wolmg0a3fe/Screen%20Shot%202016-08-18%20at%208.25.13%20PM.png?dl=0&raw=1"/> 
 
-You should notice that inventory items are returned and that a status code of 200 is returned.  
+You should notice that inventory items are returned with a status code of 200.  
 
-Make special note of the inventory item with the product id of 3.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product.
+Make special note of the inventory item with the product id of *3*.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product.
 
 #### Orders
 Now let's create a new order on behalf of our new customer:
 
 <img src="https://www.dropbox.com/s/erh57336ah3vlc1/Screen%20Shot%202016-08-18%20at%208.27.29%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json.  Further, notice that the request resulted with a status code of 201.  Make note of the order id that was assigned.
+Notice that a POST request was made with the content type set as *application/json*.  Further, notice that the request resulted with a status code of *201*.  Make note of the order id that was assigned.
 
-Now let's add an order item specifying our new product (Javascript: the good parts) to the order:
+Now let's add an order item specifying our new product ("Javascript: the good parts") to the order:
 
-<img src="https://www.dropbox.com/s/kb9og4fvecqf3ry/Screen%20Shot%202016-08-18%20at%208.31.28%20PM.png?dl=0&raw=1"/> 
+<img src="https://www.dropbox.com/s/qikhd9thbxheqjt/Screen%20Shot%202016-08-21%20at%205.02.10%20PM.png?dl=0&raw=1"/> 
 
-Notice that a POST request was made with the content type set as application/json.  The [OrderItemService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js) has been wired up with [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) associated with the insert that ensures that the order item's amount == the product price * quantity.  Therefore, because we specified an amount of *51*, we received a 400 status code and a validation error in our response payload.
+Notice that a POST request was made with the content type set as *application/json*.  The [OrderItemService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js) has been wired up with [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) associated with the insert that ensures that the order item's amount == the product price * quantity.  In addition, a business rule was wired up to ensure that the specified price matches the current product price in our data store.
 
-Let's correct our mistake and attempt to create the order item again:
+Therefore, because we specified an *amount* of *15* and a *price* of 10, we received a 400 status code along with two validation errors in our response payload.
+
+Let's correct our mistakes and attempt to create the order item again:
 
 <img src="https://www.dropbox.com/s/tjdurlrkuxmjnyu/Screen%20Shot%202016-08-18%20at%208.31.50%20PM.png?dl=0&raw=1"/> 
 
