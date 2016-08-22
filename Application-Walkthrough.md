@@ -69,7 +69,7 @@ Now let's query for existing inventory items:
 
 You should notice that two inventory items are returned with a status code of *200*.  
 
-Make special note of the inventory item with the product id of *3*.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product.
+Make special note of the inventory item with the product id of *3*.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product.  Also notice that there is no inventory item for productId *2*.  This is because the logic in the [DeleteProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/deleteProductCommand.js) removes the associated inventory item.
 
 #### Orders
 Now let's create a new order on behalf of our new customer:
