@@ -147,7 +147,7 @@ The single field update approach allows users to modify the same entity at the s
 
 Sometimes a full-entity replacement is needed.  This is particularly true of inventory items in the application, as the only field that matters for updating purposes is the *quantityOnHand* field.  To prevent users and the application from mistakenly modifying the *quantityOnHand* field based on stale data, we introduce a version.  
 
-This version is required to update inventory, and is used in the update statement.  The only way that the inventory can be updated is if the supplied version matches that found in the data store.  If the supplied version does not match that found in the data store, a concurrency exception is thrown, and the user/application is forced to refresh and recalculate the *quantityOnHand* value based on the current value in the database.
+This version is required to update inventory, and is used in the update statement.  The only way that the inventory can be updated is if the supplied version matches that found in the data store.  If the supplied version does not match that found in the data store, a concurrency exception is thrown, and the user/application is forced to refresh and recalculate the *quantityOnHand* value based on the current value in the data store.
 
 Let's simulate this scenario:
 
