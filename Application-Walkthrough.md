@@ -69,9 +69,9 @@ Now let's query for existing inventory items:
 
 You should notice that two inventory items are returned with a status code of *200*.  
 
-Make special note of the inventory item with the product id of *3*.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product, and can be viewed in the [CreateProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/createProductCommand.js).  
+Make special note of the inventory item with the product id of *3*.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product.  The logic for this can be viewed in the [CreateProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/createProductCommand.js).  
 
-Also notice that there is no inventory item for productId *2*.  This is because the logic in the [DeleteProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/deleteProductCommand.js) removes the associated inventory item.
+Also notice that there is no inventory item for product id *2*.  This is because the logic in the [DeleteProductCommand](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/commands/deleteProductCommand.js) removes the associated inventory item.
 
 Both of these commands are exposed via the [ProductService](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/productService.js).
 
