@@ -67,7 +67,7 @@ Now let's query for existing inventory items:
 
 <img src="https://www.dropbox.com/s/nasr7wolmg0a3fe/Screen%20Shot%202016-08-18%20at%208.25.13%20PM.png?dl=0&raw=1"/> 
 
-You should notice that inventory items are returned with a status code of *200*.  
+You should notice that two inventory items are returned with a status code of *200*.  
 
 Make special note of the inventory item with the product id of *3*.  This inventory item was created on our behalf when we created the "Javascript: the good parts" product.
 
