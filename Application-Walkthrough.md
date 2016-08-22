@@ -173,4 +173,6 @@ To remedy this situation, let's update the version number to *2* and try again:
 
 Here, we were successfully able to update the inventory item.  Take notice of the *version* number that has been updated from *2* to *3*.
 
-In a high volume order entry system, using a version to prevent concurrency errors is probably not very realistic as you might find that the inventory for a product might need to be changed many times per second on every minute of every hour.  In this case, you'd probably want to rely on a queue for concurrency or other common concurrent system design patterns.  However, the version strategy was employed to serve as one example of many business problems handled in a middle-tier application layer consuming [peasy-js](https://github.com/peasy/peasy-js).
+In a high volume order entry system, using a version to prevent concurrency errors is probably not very realistic as you might find that the inventory for a product might need to be changed many times per second on every minute of every hour.  In this case, you'd probably want to rely on a queue for concurrency or other common concurrent system design patterns.  
+
+However, the version strategy was employed to serve as one example of many business problems handled in a middle-tier application layer consuming [peasy-js](https://github.com/peasy/peasy-js).
