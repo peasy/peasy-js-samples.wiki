@@ -111,7 +111,7 @@ Let's do that now:
 
 <img src="https://www.dropbox.com/s/yxksysa27oezazt/Screen%20Shot%202016-08-18%20at%208.37.51%20PM.png?dl=0&raw=1"/> 
 
-In this update, we set the inventory quantity of the "Javascript: the good parts" to *10*.  Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of *200*.
+In this update, we set the inventory quantity of the "Javascript: the good parts" product to *10*.  Notice that a PUT request was made with the content type set as *application/json* and that the request responded with a status code of *200*.
 
 Now that the inventory has been updated, let's attempt to ship the item again:
 
@@ -129,25 +129,23 @@ You should notice that the inventory item is returned with a status code of *200
 
 #### Concurrency and payload versioning
 
-This application was developed with concurrency in mind, and follows the last-write-wins approach on a *field* level.  That stated, this api allows updates to entities on the individual field level for the majority of the entities.
+This application was developed with concurrency in mind, and follows the last-write-wins approach on a field-level.  That stated, this api allows updates to entities on the individual field-level for the majority of the entities.
 
-Let's take a look by querying for product id:
+Let's take a look by querying by product id:
 
 <img src="https://www.dropbox.com/s/sirfcoyezkff02n/Screen%20Shot%202016-08-19%20at%201.31.37%20PM.png?dl=0&raw=1"/>
 
 Now let's update the name field for the product:
 
-<img src="https://www.dropbox.com/s/hmlh85dht2brlwu/Screen%20Shot%202016-08-19%20at%201.32.11%20PM.png?dl=0&raw=1"/>
-
-In this example, having specified only the name value results in only updating the name, leaving the other values in tact.
-
 <img src="https://www.dropbox.com/s/8vun1bixq4ckjt2/Screen%20Shot%202016-08-19%20at%201.32.40%20PM.png?dl=0&raw=1"/>
 
-The single field update approach allows users to modify the same entity at the same time without clobbering each others changes by performing full entity replacement.
+In this example, having specified only the *name* value results in only updating the name, leaving the other values in tact without clobbering them.
 
-However, a full entity replacement is needed.  This is particularly true of inventory items in the application, as the only real data that matters is the quantity on hand.  To prevent users and the application from making decisions on modifying the quantity on hand field, we introduce a version.  
+The single field update approach allows users to modify the same entity at the same time without clobbering each others changes by performing patch updates.  Arguably, full-entity replacement could have been implemented via POST and single-field updates via PATCH, however, POST was chosen in favor of simplicity for the sample application.
 
-This version is required to update inventory, and is used in the update statement.  The only way that the inventory can be updated is if the supplied version matches that found in the database.  If the supplied version does not match that found in the database, a concurrency exception is thrown, and the user/application is forced to refresh and recalculate the quantity on hand value based on the current value in the database.
+Sometimes a full-entity replacement is needed.  This is particularly true of inventory items in the application, as the only field that matters for updating purposes is the *quantityOnHand* field.  To prevent users and the application from mistakenly modifying the *quantityOnHand* field based on stale data, we introduce a version.  
+
+This version is required to update inventory, and is used in the update statement.  The only way that the inventory can be updated is if the supplied version matches that found in the data store.  If the supplied version does not match that found in the data store, a concurrency exception is thrown, and the user/application is forced to refresh and recalculate the *quantityOnHand* value based on the current value in the database.
 
 Let's simulate this scenario:
 
@@ -159,16 +157,18 @@ Let's update the quantity for this item to *20*:
 
 <img src="https://www.dropbox.com/s/g85xg2k2iqrk6mj/Screen%20Shot%202016-08-20%20at%207.47.46%20AM.png?dl=0&raw=1"/> 
 
-Notice that a PUT request was made with the content type set as application/json and that the request resulted with a status code of *200*.  Also notice that the version has incremented from *1* to *2*.
+Notice that a PUT request was made with the content type set as *application/json* and resulted with a status code of *200*.  Also notice that the *version* was incremented from *1* to *2*.
 
 Without changing the version number, we'll now change the quantity to *13* and attempt to update the inventory item again:
 
 <img src="https://www.dropbox.com/s/1ixnlg7gcm848x1/Screen%20Shot%202016-08-20%20at%207.48.40%20AM.png?dl=0&raw=1"/> 
 
-Notice that a PUT request was made with the content type set as application/json.  However, this time we received a *409* status code and a concurrency error, stating that the item has been changed.
+Notice that a PUT request was made with the content type set as *application/json*.  However, this time we received a *409* status code and a concurrency error, stating that the item has been changed.
 
 To remedy this situation, let's update the version number to *2* and try again:
 
 <img src="https://www.dropbox.com/s/pxhxmjvljoe8441/Screen%20Shot%202016-08-20%20at%207.49.07%20AM.png?dl=0&raw=1"/>
 
-Here, we were successfully able to update the inventory item.  Take notice of the version number that has been updated from *2* to *3*.
+Here, we were successfully able to update the inventory item.  Take notice of the *version* number that has been updated from *2* to *3*.
+
+Admittedly, in a high volume order entry system, using a version to prevent concurrency errors is probably not very realistic as you might find that the inventory for a product might need to be changed many times per second on every minute of every hour.  In this case, you'd probably want to rely on a queue for concurrency or other common concurrent system design patterns.  However, the version strategy was employed to serve as one example of many business problems solved a middle-tier consuming [peasy-js](https://github.com/peasy/peasy-js).
