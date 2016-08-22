@@ -1,6 +1,6 @@
 This walkthrough covers consuming our fictitious order entry / inventory management web api by creating a customer, category, product, and placing an order on behalf of the new customer. Further, it covers submitting and shipping an order to see how it affects inventory.
 
-Along the way, you will see the peasy-js [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) engine in action and how you can use concurrency techniques within your middle tier using peasy-js.
+Along the way, you will see the peasy-js [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) engine in action and how you can use concurrency techniques within your middle tier using [peasy-js](https://github.com/peasy/peasy-js).
 
 In order to successfully follow along with this tutorial, please be sure to read [running the application] (https://github.com/peasy/peasy-js-samples#running-the-application).
 
