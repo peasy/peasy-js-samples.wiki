@@ -143,7 +143,7 @@ Now let's update the name field for the product:
 
 In this example, having specified only the *name* value results in only updating the name, leaving the other values in tact without clobbering them.
 
-The single field update approach allows users to modify the same entity at the same time without clobbering each others changes by performing patch updates.  Arguably, full-entity replacement could have been implemented via POST and single-field updates via PATCH, however, POST was chosen in favor of simplicity for the sample application.
+The single field update approach allows users to modify the same entity at the same time without clobbering each others changes by performing patch updates.  Arguably, full-entity replacement could have been implemented via PUT and single-field updates via PATCH, however, PUT was chosen in favor of simplicity for the sample application.
 
 Sometimes a full-entity replacement is needed.  This is particularly true of inventory items in the application, as the only field that matters for updating purposes is the *quantityOnHand* field.  To prevent users and the application from mistakenly modifying the *quantityOnHand* field based on stale data, we introduce a version.  
 
