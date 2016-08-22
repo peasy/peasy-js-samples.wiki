@@ -1,6 +1,4 @@
-This sample application is a fictitious order entry / inventory management system web api. 
-
-This walkthrough covers creating a customer, category, product, and placing an order on behalf of the new customer. Further, it will cover submitting and shipping an order to see how it affects inventory.
+This walkthrough covers consuming our fictitious order entry / inventory management web api by creating a customer, category, product, and placing an order on behalf of the new customer. Further, it covers submitting and shipping an order to see how it affects inventory.
 
 Along the way, you will see the peasy-js [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) engine in action and how you can use concurrency techniques within your middle tier using peasy-js.
 
