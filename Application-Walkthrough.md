@@ -100,7 +100,7 @@ Now let's submit the order item, which indicates that it is ready to be shipped:
 
 <img src="https://www.dropbox.com/s/3mxi2dvw6si6fkc/Screen%20Shot%202016-08-18%20at%208.33.23%20PM.png?dl=0&raw=1"/> 
 
-Here a POST request was made with the content type set as *application/json*.  This may be confusing, as what we are really doing is moving the order item from a PENDING state to a SUBMITTED state.  This change-state operation is really more of an [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call) invocation, which often conflicts with RESTFul design.  
+Here a POST request was made with the content type set as *application/json*.  This may be confusing, as what we are really doing is transitioning the order item from a PENDING state to a SUBMITTED state.  This change-state operation is really more of an [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call) invocation, which often conflicts with RESTFul design.  
 
 While there are many ways to design around these types of design dilemmas, in this case it made the most sense to expose the submission action as a POST against an order item.  You can view the *SubmitCommand* exposed via the *OrderItemService* [here](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/services/orderItemService.js). 
 
