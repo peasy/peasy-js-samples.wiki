@@ -14,10 +14,8 @@ our business logic amongst our controllers.  This coupling can make it
 challenging to a migrate our code to a new framework when one presents
 itself.
 
-Further, testing can also get pretty nasty when coupling your code when
-there are so many actors present in a workflow and you find that you need
-a dizzying array of stubs to setup and consider, which usually test cross
-cutting concerns and have nothing to do with your business logic.
+Further, testing can quickly grow complicated when there are so many actors present in a workflow and you find that you need
+a dizzying array of stubs to setup and consider, which usually test cross-cutting concerns and have nothing to do with your business logic.
 
 A better approach is to componentize your business logic by creating code
 that is completely agnostic of its consumers.  By componentizing your
@@ -36,15 +34,15 @@ trivial to whimsically swap out UI, backend, and data frameworks in your
 applications by creating your business logic in a composable, reusable,
 scalable, and testable manner.
 
-What's a middle tier framework? 
+What's a middle-tier framework? 
 
-A middle tier framework is code that facilitates creating business logic
+A middle-tier framework is code that facilitates creating business logic
 in a reusable, extensible, maintainable, and testable manner. It promotes
 creating business logic that is completely decoupled from its consuming
 technologies and helps to ensure that separation of concerns (SoC) are
 adhered to.
 
-peasy-js was designed to offer/address the following:
+peasy-js was designed to offer the following:
 
 * Easy to use business and validation rules engine
 * Reusability (decouples business and validation logic from consuming code and frameworks)
@@ -90,7 +88,20 @@ description and will be covered in more depth throughout the article.
 Below outlines the general workflow of consuming your business logic
 written with peasy-js:
 
-<CODE>
+```javascript
+var dataProxy = new CustomerHttpDataProxy();
+var service = new CustomerService(dataProxy);
+var customer = { name:  "Frank Zappa" };
+var command = service.insertCommand(customer);
+
+command.execute(function(err, result) {
+  if (result.success) {
+    customer = result.value;
+  } else {
+    console.log(result.errors);
+  }
+});
+```
 
 From the top most level, business logic is exposed via business services.
 Business services represent entities, and typically expose operations
@@ -104,12 +115,11 @@ successful, it marshalls the call to the proper method of the injected
 data proxy.  If not, a result is returned containing a list of errors.
 Pretty simple, no?
 
-
 Let's turn our attention to a diagram of a potential architectural
 configuration that consumes peasy-js while delving into the peasy-js
 actors a bit further.
 
-<DIAGRAM>
+<img src="https://www.dropbox.com/s/z4wpzflxgf8wwf2/peasy-js.png?dl=0&raw=1 />
 
 From left to right, we see that a client application consumes a framework
 such as Angular, React, Backbone, etc., or perhaps a framework that was
