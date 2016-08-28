@@ -85,7 +85,7 @@ description and will be covered in more depth throughout the article.
   * File System
   * In-memory data stores for testing
 
-Below outlines the general workflow of consuming your business logic
+Below outlines the general orchestration of consuming your business logic
 written with peasy-js:
 
 ```javascript
@@ -102,6 +102,10 @@ command.execute(function(err, result) {
   }
 });
 ```
+
+There are a few things happening here.  First, a data proxy is instantiated.  Next, a business service is instantiated and injected with the data proxy.  As stated earlier, the business service exposes functionality via command objects.  In this scenario, we want to insert a customer into our data store, so we invoke the ```insertCommand()``` function supplying it with the data that we would like inserted.  The result is a command instance that when executed, subjects the customer data to the business rule pipeline and returns an execution result.  
+
+The execution result will contain a `result` value indicating a success or failure.  In the event of a failure, `result` will be *false*, and contain a populated array of one or more errors.  In the event of a success, `result` will be *true*, and contain the resulting value accessible via the `value` member.
 
 From the top most level, business logic is exposed via business services.
 Business services represent entities, and typically expose operations
