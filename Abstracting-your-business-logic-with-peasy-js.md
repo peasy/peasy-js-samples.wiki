@@ -1,82 +1,37 @@
-The javascript ecosystem is one that never rests.  We often
-rely on flavor-of-the-month frameworks and utilities that quickly go out
-of style, or no longer provide us with the value that newer frameworks do.  
+The javascript ecosystem is one that never rests.  We often rely on flavor-of-the-month frameworks and utilities that quickly go out of style, or no longer provide us with the value that newer frameworks do.  
 
-In addition, as many of these frameworks are opinionated, we're often
-encouraged to couple our valuable business logic with actors
-that solve different problems.  For example, in the [angular](https://angularjs.org/) world,
-it is encouraged to disperse business logic across controllers, services, and even
-directives.
+In addition, as many of these frameworks are opinionated, we're often encouraged to couple our valuable business logic with with framework specific actors.  For example, within the [angular 1](https://angularjs.org/) domain, it is encouraged to disperse business logic across controllers, services, and even directives.
 
-One could easily apply this scenario to a backend framework scenario as
-well. Taking [sails](http://sailsjs.org/) for example, it is encouraged to disperse
-our business logic amongst our controllers.  In addition, it encourages the direct consumption of ORMs within our business logic.  This coupling can make it challenging to a migrate our code to a new framework when one presents
-itself or to adopt new data access technologies.
-
-WHY ARE THESE THINGS BAD
+This scenario can be seen with backend framework usage as well. Taking a backend framework like [sails](http://sailsjs.org/) for example, it is encouraged to disperse our business logic amongst controllers.  What's worse is that we are often encouraged to consume our data access logic via [ORMs]() directly within our business logic.  This practice not only litters our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also makes it challenging to migrate our code to a new framework or adopt new data access technologies.
 
 Further, testing can quickly grow complicated when there are so many actors present in a workflow and you find that you need
-a dizzying array of stubs to setup and consider, which usually test cross-cutting concerns and have nothing to do with your business logic.
+a dizzying array of test stubs to consider.  Take a controller action in any framework for example.  In the controller action, you will most likely find business logic written directly in the action.  That business logic may even directly consume a data access technology, logger, and other cross-cutting concerns.  This leads to code that becomes increasingly difficult to test as we are not only testing our controller logic and business logic, but all of the other interspersed code that has nothing to do with our business logic.
 
-A better approach is to componentize your business logic by creating code
-that is completely agnostic of its consumers.  By componentizing your
-business logic, you can easily swap out bits, rearrange bits, and consume
-them from any application architecture using any client or server side
-framework imaginable.
+#### So what can be done about this?  
 
-Why couple your code with technologies that are hot today and gone
-tomorrow?  Why not focus on your business logic and abstract out
-everything else into truly reusable code that can be consumed by
-javascript in the browser, backend, or both, and by any UI or backend
-framework?
+A better approach is to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.  By componentizing our business logic, we can easily test, swap out, rearrange, reuse, and consume bits within any application architecture using any client, server, and data access frameworks imaginable.
 
-peasy-js can help.  peasy-js is a middle tier framework that makes it
-trivial to whimsically swap out UI, backend, and data frameworks in your
-applications by creating your business logic in a composable, reusable,
-scalable, and testable manner.
+#### peasy-js can help.  
 
-What's a middle-tier framework? 
+peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in your applications by creating your business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.  It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that separation of concerns (SoC) are adhered to.
 
-A middle-tier framework is code that facilitates creating business logic
-in a reusable, extensible, maintainable, and testable manner. It promotes
-creating business logic that is completely decoupled from its consuming
-technologies and helps to ensure that separation of concerns (SoC) are
-adhered to.
-
-peasy-js was designed to offer the following:
+#### peasy-js was designed to offer the following:
 
 * Easy to use business and validation rules engine
 * Reusability (decouples business and validation logic from consuming code and frameworks)
 * Scalability
 * Easy testability
 
-peasy-js exposes 4 actors.  Each actor is outlined below with a brief
-description and will be covered in more depth throughout the article.
+peasy-js exposes 4 actors.  Each actor is outlined below with a brief description and will be covered in more depth throughout the article.
 
-1. **Business Service** - the main actor within the peasy-js framework.
-  A business service implementation exposes business functionality as
-  commands.  These commands encapsulate CRUD functions and other business
-  related functions. BusinessService is responsible for
-  exposing commands that subject data proxy operations (and other logic)
-  to business and validation rules rules via the command execution
-  pipeline before execution.
+1. **Business Service** - the main actor within the peasy-js framework.  A business service implementation exposes business functionality as commands.  These commands encapsulate CRUD functions and other business related functions. BusinessService is responsible for exposing commands that subject data proxy operations (and other logic) to business and validation rules rules via the command execution pipeline before execution.
 
-2. **Command** - the actor responsible for orchestrating the
-  execution of initialization logic, validation and business rule
-  execution, and command logic (data proxy invocations, workflow logic,
-  etc.), respectively.
+2. **Command** - the actor responsible for orchestrating the execution of initialization logic, validation and business rule
+execution, and command logic (data proxy invocations, workflow logic, etc.), respectively.
 
-3. **Rule** - the actor that is used to assert something.  A rule can be
-  created to represent anything from a validation rule (field length), to
-  a business rule (authorization, price validity, etc.).  Rules are
-  consumed by commands and can be chained, configured to execute based on
-  a previous rule's execution, etc.  Rules can also be configured to
-  execute code based on the result of it's execution.
+3. **Rule** - the actor that is used to assert something.  A rule can be created to represent anything from a validation rule (field length), to a business rule (authorization, price validity, etc.).  Rules are consumed by commands and can be chained, configured to execute based on a previous rule's execution, etc.  Rules can also be configured to execute code based on the result of it's execution.
 
-4. **Data Proxy** - the actor within the peasy-js framework
-  responsible for data storage and retrieval, and serves as an
-  abstraction layer for data stores that encompass (but not limited to)
-  the following:
+4. **Data Proxy** - the actor within the peasy-js framework responsible for data storage and retrieval, and serves as an  abstraction layer for data stores that encompass (but not limited to) the following:
 
   * Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
   * Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
