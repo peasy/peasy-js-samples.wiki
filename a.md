@@ -46,15 +46,15 @@ adhered to.
 
 peasy-js was designed to offer/address the following:
 
-Easy to use business and validation rules engine
-Reusability (decouples business and validation logic from consuming code and frameworks)
-Scalability
-Easy testability
+* Easy to use business and validation rules engine
+* Reusability (decouples business and validation logic from consuming code and frameworks)
+* Scalability
+* Easy testability
 
 peasy-js exposes 4 actors.  Each actor is outlined below with a brief
 description and will be covered in more depth throughout the article.
 
-1.Business Service - the main actor within the peasy-js framework.
+1. **Business Service** - the main actor within the peasy-js framework.
   A business service implementation exposes business functionality as
   commands.  These commands encapsulate CRUD functions and other business
   related functions. BusinessService is responsible for
@@ -62,30 +62,30 @@ description and will be covered in more depth throughout the article.
   to business and validation rules rules via the command execution
   pipeline before execution.
 
-2.Command - Command is the actor responsible for orchestrating the
+2. **Command** - the actor responsible for orchestrating the
   execution of initialization logic, validation and business rule
   execution, and command logic (data proxy invocations, workflow logic,
   etc.), respectively.
 
-3.Rule - the actor that is used to assert something.  A rule can be
+3. **Rule** - the actor that is used to assert something.  A rule can be
   created to represent anything from a validation rule (field length), to
   a business rule (authorization, price validity, etc.).  Rules are
   consumed by commands and can be chained, configured to execute based on
   a previous rule's execution, etc.  Rules can also be configured to
   execute code based on the result of it's execution.
 
-4.Data Proxy - The Data Proxy is the actor within the peasy-js framework
-  that is responsible for data storage and retrieval, and serves as an
+4. **Data Proxy** - the actor within the peasy-js framework
+  responsible for data storage and retrieval, and serves as an
   abstraction layer for data stores that encompass (but not limited to)
   the following:
 
-Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
-Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
-Services - HTTP, SOAP, etc.
-Cache Stores - Redis, Azure, etc.
-Queues - RabbitMQ, MSMQ, etc.
-File System
-In-memory data stores for testing
+* Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
+* Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
+* Services - HTTP, SOAP, etc.
+* Cache Stores - Redis, Azure, etc.
+* Queues - RabbitMQ, MSMQ, etc.
+* File System
+* In-memory data stores for testing
 
 Below outlines the general workflow of consuming your business logic
 written with peasy-js:
