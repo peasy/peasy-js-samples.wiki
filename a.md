@@ -1,0 +1,200 @@
+The javascript ecosystem is one that never rests.  We often
+rely on flavor-of-the-month frameworks and utilities that quickly go out
+of style, or no longer provide us with the value that newer frameworks do.  
+
+In addition, as many of these frameworks are opinionated, we're often
+encouraged to couple our valuable business logic with actors
+that solve different problems.  For example, in the angular world,
+business logic is often put into controllers, services, and even
+directives.
+
+One could easily apply this scenario to a backend framework scenario as
+well. Let's take crails for example, where it is encouraged to disperse
+our business logic amongst our controllers.  This coupling can make it
+challenging to a migrate our code to a new framework when one presents
+itself.
+
+Further, testing can also get pretty nasty when coupling your code when
+there are so many actors present in a workflow and you find that you need
+a dizzying array of stubs to setup and consider, which usually test cross
+cutting concerns and have nothing to do with your business logic.
+
+A better approach is to componentize your business logic by creating code
+that is completely agnostic of its consumers.  By componentizing your
+business logic, you can easily swap out bits, rearrange bits, and consume
+them from any application architecture using any client or server side
+framework imaginable.
+
+Why couple your code with technologies that are hot today and gone
+tomorrow?  Why not focus on your business logic and abstract out
+everything else into truly reusable code that can be consumed by
+javascript in the browser, backend, or both, and by any UI or backend
+framework?
+
+peasy-js can help.  peasy-js is a middle tier framework that makes it
+trivial to whimsically swap out UI, backend, and data frameworks in your
+applications by creating your business logic in a composable, reusable,
+scalable, and testable manner.
+
+What's a middle tier framework? 
+
+A middle tier framework is code that facilitates creating business logic
+in a reusable, extensible, maintainable, and testable manner. It promotes
+creating business logic that is completely decoupled from its consuming
+technologies and helps to ensure that separation of concerns (SoC) are
+adhered to.
+
+peasy-js was designed to offer/address the following:
+
+Easy to use business and validation rules engine
+Reusability (decouples business and validation logic from consuming code and frameworks)
+Scalability
+Easy testability
+
+peasy-js exposes 4 actors.  Each actor is outlined below with a brief
+description and will be covered in more depth throughout the article.
+
+1.Business Service - the main actor within the peasy-js framework.
+  A business service implementation exposes business functionality as
+  commands.  These commands encapsulate CRUD functions and other business
+  related functions. BusinessService is responsible for
+  exposing commands that subject data proxy operations (and other logic)
+  to business and validation rules rules via the command execution
+  pipeline before execution.
+
+2.Command - Command is the actor responsible for orchestrating the
+  execution of initialization logic, validation and business rule
+  execution, and command logic (data proxy invocations, workflow logic,
+  etc.), respectively.
+
+3.Rule - the actor that is used to assert something.  A rule can be
+  created to represent anything from a validation rule (field length), to
+  a business rule (authorization, price validity, etc.).  Rules are
+  consumed by commands and can be chained, configured to execute based on
+  a previous rule's execution, etc.  Rules can also be configured to
+  execute code based on the result of it's execution.
+
+4.Data Proxy - The Data Proxy is the actor within the peasy-js framework
+  that is responsible for data storage and retrieval, and serves as an
+  abstraction layer for data stores that encompass (but not limited to)
+  the following:
+
+Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
+Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
+Services - HTTP, SOAP, etc.
+Cache Stores - Redis, Azure, etc.
+Queues - RabbitMQ, MSMQ, etc.
+File System
+In-memory data stores for testing
+
+Below outlines the general workflow of consuming your business logic
+written with peasy-js:
+
+<CODE>
+
+From the top most level, business logic is exposed via business services.
+Business services represent entities, and typically expose operations
+against those entities via commands. Typically, these commands represent
+CRUD operations, however, they can do much more than that based on your
+needs. 
+
+When invoking a command, the command typically receives data that is
+subjected to the business rule pipeline.  If the rule execution is
+successful, it marshalls the call to the proper method of the injected
+data proxy.  If not, a result is returned containing a list of errors.
+Pretty simple, no?
+
+
+Let's turn our attention to a diagram of a potential architectural
+configuration that consumes peasy-js while delving into the peasy-js
+actors a bit further.
+
+<DIAGRAM>
+
+From left to right, we see that a client application consumes a framework
+such as Angular, React, Backbone, etc., or perhaps a framework that was
+implemented in house. Many consumers of frameworks such as these tend to
+dispurse their business logic within the actors of these frameworks. 
+
+For example, in an angular application, one might find business logic
+littered throughout the codebase in angular services, controllers, or
+directives, making it difficult to locate or reuse logic. Worse, because
+the business logic is written adhering to the patterns of the framework,
+if a team decides to migrate from one framework to another, it will most
+likely be a difficult procedure.
+
+To address these coupling issues, notice that we can simply move the
+business logic implementation from the UI framework actor implementations
+into its own componentized codebase, or middle-tier. This is a great
+practice for many reasons as stated in the design goals, and peasy-js
+makes it easy for you achieve them.
+
+Next, notice that the middle-tier communicates with the web server.  This
+might leave one scratching their head, especially if coming from an
+angular background. However, this is how peasy-js allows you to achieve
+reusable business logic that is agnostic of it's consumers as well as it's
+data access functionality.  
+
+To achieve this, peasy-js uses a concept or actor known as the [data
+proxy]().  Simply put, the data proxy is an actor within the peasy-js
+framework that contains methods for data interaction. A data proxy adheres
+to an interface to ensure that proxies of different implemenations can be
+swapped out to achieve architectures of scale.
+
+For example, in the diagram you'll notice that the middle-tier consumed by
+a SPA framework interacts with the web api hosted by Node.js via HTTP.
+Further notice that the same business logic, also consumed by Node.js,
+interacts directly with a data store.  How is this possible?
+
+Because our data proxy implementations adhere to the same interface, we 
+can inject them into our business services depending on how we want to
+deploy our application.  In the diagram, the business services consume
+data proxies that interact with HTTP services.  However, once a request is
+handled by the web api, the same business services hosted by Node.js are
+injected with data proxies that interact with a database, queue, cache,
+file system, etc.
+
+Let's take a look at sample data proxy implementations for a fictitious order entry system:
+
+<CODE>
+
+
+Now that we've created 2 sample data proxy implemenations, let's create a
+business service that exposes an INSERT Command to consume them:
+
+<CODE>
+
+Let's consume our busiess service and inject it with an http
+implementation.
+
+Let's consume our business service and inject it with a mongo-db implementation
+
+
+So you can see by simply swapping data proxies that you now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server).
+
+
+Looking at the diagram again, you can see that we have a client application 
+that consumes our middle tier, however, we also have 3rd party consumers
+of our api.  While we could certainly share our business logic with third
+party consumers, it often doesn't make sense as they need to support
+different work flows.
+
+However, we still need to subject their requests to our business logic
+hosted by our middle-tier. Because we can easily reuse our business logic,
+we can subject all requests to it via our Node.js application. What's
+better is that we reap the benefits of being able to reuse our code from
+our own internal written client software that can prevent the needless
+calls to our web api based on the same shared business logic.
+
+Next, let's see business rules in action:
+
+<CODE>
+
+Wiring them up:
+
+<CODE>
+
+Seeing them in action:
+
+
+
