@@ -77,13 +77,13 @@ description and will be covered in more depth throughout the article.
   abstraction layer for data stores that encompass (but not limited to)
   the following:
 
-* Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
-* Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
-* Services - HTTP, SOAP, etc.
-* Cache Stores - Redis, Azure, etc.
-* Queues - RabbitMQ, MSMQ, etc.
-* File System
-* In-memory data stores for testing
+  * Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
+  * Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
+  * Services - HTTP, SOAP, etc.
+  * Cache Stores - Redis, Azure, etc.
+  * Queues - RabbitMQ, MSMQ, etc.
+  * File System
+  * In-memory data stores for testing
 
 Below outlines the general workflow of consuming your business logic
 written with peasy-js:
@@ -119,7 +119,7 @@ Let's turn our attention to a diagram of a potential architectural
 configuration that consumes peasy-js while delving into the peasy-js
 actors a bit further.
 
-<img src="https://www.dropbox.com/s/z4wpzflxgf8wwf2/peasy-js.png?dl=0&raw=1 />
+<img src="https://www.dropbox.com/s/z4wpzflxgf8wwf2/peasy-js.png?dl=0&raw=1" />
 
 From left to right, we see that a client application consumes a framework
 such as Angular, React, Backbone, etc., or perhaps a framework that was
