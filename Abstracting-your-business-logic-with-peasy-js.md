@@ -2,7 +2,7 @@ The javascript ecosystem is one that never rests.  We often rely on flavor-of-th
 
 What's worse is that many of these frameworks often encourage us to couple our valuable business logic with framework specific actors.  For example, within the [angular 1](https://angularjs.org/) domain, it is encouraged to disperse business logic across controllers, services, and even directives.
 
-This scenario can be seen with backend framework usage as well. Taking a backend framework like [sails](http://sailsjs.org/) for example, it is encouraged to disperse our business logic amongst controllers.  In addition, it is also oftenly encouraged to consume our data access logic via ORM/ODMs, such as [mongoose](http://mongoosejs.com/) directly within our business logic.  This practice not only litters our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also makes it challenging to migrate our code to a new framework or adopt new data access technologies.
+This scenario can be seen with backend framework usage as well. Taking a backend framework like [sails](http://sailsjs.org/) for example, it is encouraged to disperse our business logic amongst controllers.  In addition, it is also typically encouraged to consume our data access logic via ORM/ODMs, such as [mongoose](http://mongoosejs.com/) directly within our business logic.  This practice not only litters our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also makes it challenging to migrate our code to a new framework or adopt new data access technologies.
 
 Further, testing can quickly grow complicated when there are too many actors present in a workflow and you find that you need a dizzying array of test stubs to consider.  Take a controller action in any framework for example.  In the controller action, you will most likely find business logic written directly in the action.  
 
@@ -14,7 +14,9 @@ On the contrary, I believe these frameworks offer tremendous benefit, both on th
 
 #### peasy-js can help.  
 
-peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in your applications by creating your business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.  It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that separation of concerns [separation of concerns (SoC)](https://en.wikipedia.org/wiki/Separation_of_concerns) are adhered to.
+peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in your applications by creating your business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.  
+
+It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that separation of concerns [separation of concerns (SoC)](https://en.wikipedia.org/wiki/Separation_of_concerns) are adhered to.
 
 #### peasy-js was designed to offer the following:
 
@@ -24,16 +26,15 @@ peasy-js is a middle-tier framework that makes it trivial to whimsically swap ou
 * Scalability
 * Easy testability
 
-peasy-js exposes 4 actors.  Each actor is outlined below with a brief description and will be covered in more depth throughout the article.
+peasy-js exposes four main actors.  Each actor is outlined below with a brief description and will be covered in more depth throughout the article.
 
-1. **Business Service** - the main actor within the peasy-js framework.  A business service implementation exposes business functionality as commands.  These commands encapsulate CRUD functions and other business related functions. BusinessService is responsible for exposing commands that subject data proxy operations (and other logic) to business and validation rules rules via the command execution pipeline before execution.
+1. **[Business Service](https://github.com/peasy/peasy-js/wiki/BusinessService)** - the actor responsible for exposing business functionality via commands.  These commands encapsulate CRUD functions and other business related functions.
 
-2. **Command** - the actor responsible for orchestrating the execution of initialization logic, validation and business rule
-execution, and command logic (data proxy invocations, workflow logic, etc.), respectively.
+2. **[Command](https://github.com/peasy/peasy-js/wiki/Command)** - the actor responsible for orchestrating the execution of initialization logic, validation and business rule execution, and command logic (data proxy invocations, workflow logic, etc.), respectively, via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
-3. **Rule** - the actor that is used to assert something.  A rule can be created to represent anything from a validation rule (field length), to a business rule (authorization, price validity, etc.).  Rules are consumed by commands and can be chained, configured to execute based on a previous rule's execution, etc.  Rules can also be configured to execute code based on the result of it's execution.
+3. **[Rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules)** - the actor that is used to assert something.  A rule can be created to represent anything from a validation rule (field length or required), to a business rule (authorization, price validity, etc.).  Rules are consumed by commands and can be chained, configured to execute based on a previous rule's execution, etc.  Rules can also be configured to execute code based on the result of it's execution.
 
-4. **Data Proxy** - the actor within the peasy-js framework responsible for data storage and retrieval, and serves as an  abstraction layer for data stores that encompass (but not limited to) the following:
+4. **[Data Proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy)** - the actor within the peasy-js framework responsible for data storage and retrieval, and serves as an  abstraction layer for data stores that encompass (but not limited to) the following:
 
   * Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
   * Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
@@ -43,8 +44,7 @@ execution, and command logic (data proxy invocations, workflow logic, etc.), res
   * File System
   * In-memory data stores for testing
 
-Below outlines the general orchestration of consuming your business logic
-written with peasy-js:
+Here is a sample of what it might look like to consume your business logic written with peasy-js:
 
 ```javascript
 var dataProxy = new CustomerHttpDataProxy();
