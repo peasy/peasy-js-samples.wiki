@@ -1,11 +1,12 @@
 The javascript ecosystem is one that never rests.  We often rely on flavor-of-the-month frameworks and utilities that quickly go out of style, or no longer provide us with the value that newer frameworks do.  
 
-In addition, as many of these frameworks are opinionated, we're often encouraged to couple our valuable business logic with with framework specific actors.  For example, within the [angular 1](https://angularjs.org/) domain, it is encouraged to disperse business logic across controllers, services, and even directives.
+What's worse is that many of these frameworks often encourage us to couple our valuable business logic with framework specific actors.  For example, within the [angular 1](https://angularjs.org/) domain, it is encouraged to disperse business logic across controllers, services, and even directives.
 
 This scenario can be seen with backend framework usage as well. Taking a backend framework like [sails](http://sailsjs.org/) for example, it is encouraged to disperse our business logic amongst controllers.  What's worse is that we are often encouraged to consume our data access logic via [ORMs]() directly within our business logic.  This practice not only litters our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also makes it challenging to migrate our code to a new framework or adopt new data access technologies.
 
-Further, testing can quickly grow complicated when there are so many actors present in a workflow and you find that you need
-a dizzying array of test stubs to consider.  Take a controller action in any framework for example.  In the controller action, you will most likely find business logic written directly in the action.  That business logic may even directly consume a data access technology, logger, and other cross-cutting concerns.  This leads to code that becomes increasingly difficult to test as we are not only testing our controller logic and business logic, but all of the other interspersed code that has nothing to do with our business logic.
+Further, testing can quickly grow complicated when there are too many actors present in a workflow and you find that you need a dizzying array of test stubs to consider.  Take a controller action in any framework for example.  In the controller action, you will most likely find business logic written directly in the action.  
+
+That business logic may even directly consume a data access technology, logger, and other cross-cutting concerns.  This leads to code that becomes increasingly difficult to test as we are not only testing our controller action and business logic, but all of the other interspersed code that has little or nothing to do with our business logic.
 
 #### So what can be done about this?  
 
