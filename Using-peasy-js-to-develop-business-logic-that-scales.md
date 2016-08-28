@@ -9,10 +9,9 @@ it is encouraged to disperse business logic across controllers, services, and ev
 directives.
 
 One could easily apply this scenario to a backend framework scenario as
-well. Let's take [sails](http://sailsjs.org/) for example, where it is encouraged to disperse
-our business logic amongst our controllers.  This coupling can make it
-challenging to a migrate our code to a new framework when one presents
-itself.
+well. Taking [sails](http://sailsjs.org/) for example, it is encouraged to disperse
+our business logic amongst our controllers.  In addition, it encourages the direct consumption of ORMs within our business logic.  This coupling can make it challenging to a migrate our code to a new framework when one presents
+itself or to adopt new data access technologies.
 
 WHY ARE THESE THINGS BAD
 
