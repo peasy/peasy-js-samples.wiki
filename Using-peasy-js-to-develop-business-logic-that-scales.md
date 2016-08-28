@@ -4,15 +4,17 @@ of style, or no longer provide us with the value that newer frameworks do.
 
 In addition, as many of these frameworks are opinionated, we're often
 encouraged to couple our valuable business logic with actors
-that solve different problems.  For example, in the angular world,
-business logic is often put into controllers, services, and even
+that solve different problems.  For example, in the [angular](https://angularjs.org/) world,
+it is encouraged to disperse business logic across controllers, services, and even
 directives.
 
 One could easily apply this scenario to a backend framework scenario as
-well. Let's take crails for example, where it is encouraged to disperse
+well. Let's take [sails](http://sailsjs.org/) for example, where it is encouraged to disperse
 our business logic amongst our controllers.  This coupling can make it
 challenging to a migrate our code to a new framework when one presents
 itself.
+
+WHY ARE THESE THINGS BAD
 
 Further, testing can quickly grow complicated when there are so many actors present in a workflow and you find that you need
 a dizzying array of stubs to setup and consider, which usually test cross-cutting concerns and have nothing to do with your business logic.
