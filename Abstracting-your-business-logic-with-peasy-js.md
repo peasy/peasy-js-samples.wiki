@@ -2,24 +2,25 @@ The javascript ecosystem is one that never rests.  We often rely on flavor-of-th
 
 What's worse is that many of these frameworks often encourage us to couple our valuable business logic with framework specific actors.  For example, within the [angular 1](https://angularjs.org/) domain, it is encouraged to disperse business logic across controllers, services, and even directives.
 
-This scenario can be seen with backend framework usage as well. Taking a backend framework like [sails](http://sailsjs.org/) for example, it is encouraged to disperse our business logic amongst controllers.  What's worse is that we are often encouraged to consume our data access logic via [ORMs]() directly within our business logic.  This practice not only litters our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also makes it challenging to migrate our code to a new framework or adopt new data access technologies.
+This scenario can be seen with backend framework usage as well. Taking a backend framework like [sails](http://sailsjs.org/) for example, it is encouraged to disperse our business logic amongst controllers.  In addition, it is also oftenly encouraged to consume our data access logic via ORMs, such as [Mongoose]() directly within our business logic.  This practice not only litters our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also makes it challenging to migrate our code to a new framework or adopt new data access technologies.
 
 Further, testing can quickly grow complicated when there are too many actors present in a workflow and you find that you need a dizzying array of test stubs to consider.  Take a controller action in any framework for example.  In the controller action, you will most likely find business logic written directly in the action.  
 
 That business logic may even directly consume a data access technology, logger, and other cross-cutting concerns.  This leads to code that becomes increasingly difficult to test as we are not only testing our controller action and business logic, but all of the other interspersed code that has little or nothing to do with our business logic.
 
-#### So what can be done about this?  
+#### So are you proposing that we don't use these frameworks?
 
-A better approach is to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.  By componentizing our business logic, we can easily test, swap out, rearrange, reuse, and consume bits within any application architecture using any client, server, and data access frameworks imaginable.
+On the contrary, I believe these frameworks offer tremendous benefit, both on the client and server.  What I am proposing is to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.  By componentizing our business logic, we can easily test, swap out, rearrange, reuse, and consume bits within any application architecture using any client, server, and data access technologies and frameworks imaginable.
 
 #### peasy-js can help.  
 
-peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in your applications by creating your business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.  It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that separation of concerns (SoC) are adhered to.
+peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in your applications by creating your business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.  It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that separation of concerns [separation of concerns (SoC)](https://en.wikipedia.org/wiki/Separation_of_concerns) are adhered to.
 
 #### peasy-js was designed to offer the following:
 
 * Easy to use business and validation rules engine
 * Reusability (decouples business and validation logic from consuming code and frameworks)
+* Configurability
 * Scalability
 * Easy testability
 
