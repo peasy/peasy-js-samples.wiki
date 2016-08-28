@@ -61,7 +61,9 @@ command.execute(function(err, result) {
 });
 ```
 
-There are a few things happening here.  First, a data proxy is instantiated.  Next, a business service is instantiated and injected with the data proxy.  As stated earlier, the business service exposes functionality via command objects.  In this scenario, we want to insert a customer into our data store, so we invoke the ```insertCommand()``` function supplying it with the data that we would like inserted.  The result is a command instance that when executed, subjects the customer data to the business rule pipeline and returns an execution result.  
+Let's break this down.  First, a data proxy is instantiated.  Remember that a data proxy is our data access abstraction, and can represent a concrete implementation of file system access, database, queue, or HTTP communications.  This abstraction allows us to swap out data proxies based on desired system architectures and configurations.  The beauty of this approach is that our payloads are always subjected to the same business logic, regardless of the source or destination of our data.  This will become more obvious soon.
+
+Next, a business service is instantiated and injected with the data proxy.  As stated earlier, the business service exposes functionality via command objects.  In this scenario, we want to insert a customer into our data store, so we invoke the ```insertCommand()``` function supplying it with the data that we would like inserted.  The result is a command instance that when executed, subjects the customer data to the business rule pipeline and returns an execution result.  
 
 The execution result will contain a `result` value indicating a success or failure.  In the event of a failure, `result` will be *false*, and contain a populated array of one or more errors.  In the event of a success, `result` will be *true*, and contain the resulting value accessible via the `value` member.
 
