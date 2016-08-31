@@ -131,7 +131,7 @@ Now that we understand the peasy-js actors from a high level and the benefits th
 #### CustomerHttpDataProxy
 
 ```javascript
-var customerHttpDataProxy = function() {
+var CustomerHttpDataProxy = function() {
 
   var request = require('request');
 
@@ -143,10 +143,10 @@ var customerHttpDataProxy = function() {
     request({
       method: 'POST',
       url: 'http://localhost:3000/customers',
-      body: {},
+      body: data,
       json = true
     }, function (error, response, body) {
-        done(error, data);
+        done(error, body);
       }
     );
   };
@@ -154,13 +154,12 @@ var customerHttpDataProxy = function() {
 
 ```
 
-#### customerMongoDataProxy
-
+#### CustomerMongoDataProxy
 ```javascript
-var customerMongoDataProxy = function() {
-  
-  var mongodb = require('mongodb').MongoClient;
+var customerDataProxy = function() {
+
   var connectionString = 'mongodb://localhost:12345/orderEntry';
+  var mongodb = require('mongodb').MongoClient;
 
   return {
     insert: insert
