@@ -258,8 +258,8 @@ var CustomerService = BusinessService.extend({
     _getRulesForInsertCommand: function(context, done) {
       var customer = this.data;
       done(null, [
-        new FieldRequiredRule("name", customer)
-              .ifValidThenValidate(new FieldLengthRule("name", customer.name, 50))
+        new NameRule("name", customer.name),
+        new AgeRule("age", customer.birthDate)
       ]);
     }
   }
