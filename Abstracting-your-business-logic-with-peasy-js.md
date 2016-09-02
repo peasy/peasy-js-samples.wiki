@@ -94,7 +94,7 @@ command.execute(function(err, result) {
 });
 ```
 
-Notice a difference?  There is no difference between the two consumption samples, with the exception of a different data proxy type being injected into the [business service]().  
+Notice a difference?  The beautiful thing is that there is no difference, excepting a different data proxy injected into the [business service]().  
 
 Let's break down both consumption scenarios.  First, a data proxy is instantiated.  Remember that a data proxy is our data access abstraction, and can represent a concrete implementation of file system access, database, queue, cache, in-memory, and HTTP communications.  
 
