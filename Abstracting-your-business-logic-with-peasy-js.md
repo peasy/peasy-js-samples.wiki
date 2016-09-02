@@ -28,9 +28,9 @@ It promotes creating business logic that is completely decoupled from its consum
 
 I know what you're thinking, "ugh, another framework?".  Yes, peasy-js is indeed a microframework.  However, chances are if we venture down the path of componentizing our business logic, we'll end up writing our own micro framework anyhow.  
 
-Countless hours have been sunk into the design, development, and testing of peasy-js, supporting almost any workflow imaginable.   With a relatively low learning curve, I think that you'll find the small investment in learning is well worth your time.  
+Countless hours have been contributed to the design, development, and testing of peasy-js, supporting almost any workflow imaginable.  With a low barrier to entry, I'm hopeful that you'll find the small investment in learning to be well worth your time.
 
-And at the very least, if you find that peasy-js isn't quite for you, hopefully you'll find good ideas on how to implement your own business layer using some of the patterns in the framework.
+At the very least, if you find that peasy-js isn't quite for you, hopefully you'll find good ideas on how to implement your own business layer using some of the patterns in the framework.
 
 Let's check out what peasy-js offers us.
 
