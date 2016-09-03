@@ -1,12 +1,12 @@
 The javascript ecosystem is one that never rests.  We often rely on flavor-of-the-month frameworks and utilities that quickly go out of style, or no longer provide us with the value that newer frameworks do.  
 
-What's worse is that many of these frameworks often encourage us to couple our valuable business logic with framework specific actors, making it difficult to adopt or migrate to new technologies.  For example, within the [angular 1](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives.
+What's worse is that many of these frameworks often encourage us to couple our valuable business logic with framework specific actors, making it difficult to adopt or migrate to new technologies.  For example, within the [angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives.
 
-This scenario can be seen with backend framework usage as well. Taking [sails](http://sailsjs.org/) for example, it is encouraged to disperse our business logic amongst controllers.  In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [mongoose](http://mongoosejs.com/) directly within our business logic.  
+This scenario is present with backend frameworks usage as well. Taking [sails](http://sailsjs.org/) for example, it is encouraged to disperse our business logic amongst controllers.  In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [mongoose](http://mongoosejs.com/) directly within our business logic.  
 
 These practices not only litter our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also make it challenging to migrate our code to a new framework or adopt new data access technologies.
 
-Further, what happens when you have different applications that want to share our business logic?  It'd be smelly to consume angular services or controllers from our express.js controllers, or conversely, our sails controllers from our react stores.  Coupling business logic with framework specific actors makes it awkward or difficult to reuse.
+Further, coupling our logic with framework specific actors makes it difficult to share code between tiers.  It'd be smelly to consume angular services or controllers from our express.js controllers, or conversely, our sails controllers from our react stores.  Coupling business logic with framework specific actors makes it awkward or difficult to reuse.
 
 Lastly, testing can quickly grow complicated when there are too many actors present in a workflow as it requires a dizzying array of test stubs.  Take a controller action in any framework for example.  In the controller action, you will most likely find business logic written directly in the action.  
 
@@ -20,29 +20,27 @@ By componentizing our business logic, we can easily test, swap out, rearrange, r
 
 #### peasy-js can help.  
 
-peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in your applications by creating your business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.  
+peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in your applications by creating your business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance in abstracting our business logic into composable units by authoring code that is completely agnostic of its consumers.  
 
 It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that separation of concerns [separation of concerns (SoC)](https://en.wikipedia.org/wiki/Separation_of_concerns) are adhered to.
 
 #### Wait, don't go yet!
 
-I know what you're thinking, "ugh, another framework?".  Yes, peasy-js is indeed a microframework.  However, chances are if we venture down the path of componentizing our business logic, we'll end up writing our own micro framework anyhow.  
+I know what you're thinking, "ugh, another framework?".  Yes, peasy-js is indeed a microframework.  However, chances are if we venture down the path of componentizing our business logic, that we'll end up writing our own micro framework anyhow.  
 
-Countless hours have been contributed to the design, development, and testing of peasy-js, supporting almost any workflow imaginable.  With a low barrier to entry, I'm hopeful that you'll find the small investment in learning to be well worth your time.
+Countless hours have been contributed to the design, development, and testing of peasy-js, supporting almost any workflow imaginable.   With a low barrier to entry, I'm hopeful that you'll find the small investment in learning to be well worth your time.  
 
-At the very least, if you find that peasy-js isn't quite for you, hopefully you'll find good ideas on how to implement your own business layer using some of the patterns in the framework.
+If however, you find that peasy-js isn't quite for you, hopefully you gain some insight into how you might implement your own business layer using some of the patterns in the framework.
 
 Let's check out what peasy-js offers us.
 
-#### peasy-js was designed to offer the following:
+#### peasy-js was designed to provide the following:
 
 * Easy to use and flexible business and validation rules engine
-* Reusability (decouples business and validation logic from consuming code and frameworks)
-* Configurability
-* Scalability
+* Scalability and Reusability (decouples business and validation logic from consuming code and frameworks)
 * Easy testability
 
-peasy-js exposes four main actors.  Each actor is outlined below with a brief description and will be covered in more depth throughout the article.
+peasy-js encompasses four main actors.  Each actor is outlined below with a brief description and will be covered in more depth throughout the article.
 
 1. **[Business Service](https://github.com/peasy/peasy-js/wiki/BusinessService)** - the actor that represents an entity and is responsible for exposing business functionality via commands.  These commands encapsulate CRUD functions and other business related functions.
 
@@ -94,7 +92,7 @@ command.execute(function(err, result) {
 });
 ```
 
-Notice a difference?  The beautiful thing is that there is no difference, excepting a different data proxy injected into the [business service]().  
+Notice a difference? The beautiful thing is that there is no difference, excepting a different data proxy injected into the [business service]().  
 
 Let's break down both consumption scenarios.  First, a data proxy is instantiated.  Remember that a data proxy is our data access abstraction, and can represent a concrete implementation of file system access, database, queue, cache, in-memory, and HTTP communications.  
 
@@ -108,19 +106,18 @@ The result of command execution ends with a callback, containing any unhandled e
 
 From a consumption standpoint, that really is all there is too it.  Consuming your business logic developed with peasy-js will introduce a recognizable theme, regardless of your architecture and the technologies that consume it.
 
-Speaking of architecture, let's turn our attention to a potential architecture that becomes easily achievable when developing our business logic in this manner while delving into the peasy-js actors a bit further.
+Speaking of architecture, let's turn our attention to a potential architecture that becomes easily achievable when developing our business logic in this manner while exploring the peasy-js actors a bit more in depth.
 
 <img src="https://www.dropbox.com/s/z4wpzflxgf8wwf2/peasy-js.png?dl=0&raw=1" />
 
 From left to right, we see that a client application consumes a framework such as Angular, React, Backbone, etc.  To achieve maximum scalability, notice that we can simply move the
-business logic implementation from the UI framework actor implementations (controllers, services, etc.) into its own componentized codebase, or middle-tier.
+business logic implementation from the UI framework actor implementations (services, controllers, etc.) into its own componentized codebase, or middle-tier.
 
-Next, notice that the middle-tier communicates with the web server.  This is made possible by the presence of data proxies.  Referring to figure [A](), the angular controller consuming our logic instantiates a CustomerHttpDataProxy.  As a result, when the insert command is executed, it subjects the supplied payload to any business rules that have been configured.  In the event of successful validation, the corresponding insert method of our data proxy will be invoked, and issue a POST against our configured Customer endpoint accordingly.
+Next, notice that the middle-tier communicates with the web server.  This is made possible by the presence of data proxies.  Referring to figure [A](), the angular service consuming our logic instantiates a `CustomerHttpDataProxy`.  As a result, when the insert command is executed, it subjects the supplied payload to any business rules that have been configured.  In the event of successful validation, the corresponding insert method of our data proxy will be invoked, and issue a POST against our configured customer endpoint accordingly.
 
-Conversely, notice that the same business logic consumed in our front end is also consumed by our node.js application.  Referring to figure [B](), the express controller consuming our logic instantiates a CustomerMongoDataProxy.  However, this time when the insert command is executed, the corresponding insert method of our data proxy will issue an INSERT against our database, using the mongodb api or an ORD, such as mongoose.
+Conversely, notice that the same business logic consumed in our front end is also consumed by our node.js application.  Referring to figure [B](), the express controller consuming our logic instantiates a `CustomerMongoDataProxy`.  However, this time when the insert command is executed, the corresponding insert method of our data proxy will issue an INSERT against our database, using the mongodb api or an ORD, such as mongoose.
 
-Because our data proxy implementations adhere to the same interface, we can inject them into our business services depending on how we want to deploy our application.  In the diagram, the business services consume data proxies that interact with HTTP services.  However, once a request is handled by the web api, the same business services hosted by Node.js are injected with data proxies that interact with a database, queue, cache,
-file system, etc.
+Because our data proxy implementations adhere to the same interface, we can inject them into our business services depending on how we want to deploy our application.  In the diagram, the business services consume data proxies that interact with HTTP services.  However, once a request is handled by the web api, the same business services hosted by Node.js are injected with data proxies that interact with a database, queue, cache, file system, etc.
 
 Lastly, notice that we also have 3rd party consumers of our api.  While we could certainly share our business logic with third party consumers, it often doesn't make sense as they need to support different work flows.
 
@@ -181,13 +178,12 @@ var customerDataProxy = function() {
 
 In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic.  This is what allows us to scale our application.  So you can see by simply swapping data proxies that you now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server).
 
-Lastly notice that for brevity, we've only defined an insert function in our data proxies.  However, in a real production environment, we would expose at least all members of CRUD, and perhaps a few more.  You can see a full implementation of the CustomerMongoDataProxy [here]().
+Lastly notice that for brevity, we've only defined an insert function in our data proxies.  However, in a real production environment, we would most likely expose all CRUD operations, and perhaps a few more.  You can see a full implementation of the CustomerMongoDataProxy [here](https://github.com/peasy/peasy-js-samples/blob/master/data_proxies/mongo/customerDataProxy.js).
 
 #### CustomerService
 
 ```javascript
 var CustomerService = BusinessService.extend({
-  params: ['dataProxy'],
   functions: {
     _onInsertCommandInitialization: function(context, done) {
       var customer = this.data;
@@ -247,7 +243,6 @@ var AgeRule = Rule.extend({
 
 ```javascript
 var CustomerService = BusinessService.extend({
-  params: ['dataProxy'],
   functions: {
     _onInsertCommandInitialization: function(context, done) {
       var customer = this.data;
