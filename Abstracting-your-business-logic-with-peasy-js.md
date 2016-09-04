@@ -195,17 +195,15 @@ var CustomerService = BusinessService.extend({
 }).service;
 ```
 
-In our CustomerService implementation, we've provided initialization logic that is executed before the rules are validated in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).  There are a few things to point out here with respect to creating a business service.  
+There are a few points of interest in our CustomerService implementation.  
 
-First, we use the static BusinessService.`extend` method, which creates a constructor function for us.  You are also free to use ES6 inheritance or traditional prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service).
+First, we use the static BusinessService.`extend` method, which creates a constructor function exposed via the `service` member of the returned object.  You are also free to use ES6 inheritance or prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service).
 
-Next, notice that we've supplied an implementation for `_onInsertCommandIntialization()`.  As previously discussed, our business services are essentially command factories, exposing CRUD operations (and others) that are exposed to an execution pipeline. 
+Next, notice that we've supplied an implementation for `_onInsertCommandIntialization()`.  As previously discussed, BusinessService is responsible for exposing [commands](https://github.com/peasy/peasy-js/wiki/Command) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to [initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic) and [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.
 
-Each command executes a series of steps that you can provide custom business logic for.  In this scenario, we've provided initialization logic for the CustomerService's exposed [InsertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommanddata).
+In this example, we've provided initialization logic for the CustomerService's exposed [insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommanddata) that whitelists fields before a call to our data proxy's `insert` function is invoked.  However, each default CRUD operation exposed via our business service implementations expose event hooks associated with each command.  These methods can be viewed [here](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).
 
-For brevity, we've implemented custom logic for our insert command.  In this example, we whitelist all of the fields that we deem as acceptable within our system.  All possible function hooks can be found [here]().
-
-Notice, however, that we have not yet added any business rules.  Let's create them now:
+Now that we've defined our initialization logic for our business service's `insertCommand`, let's create a couple of rules and wire them up accordingly:
 
 #### NameRule
 
@@ -224,7 +222,7 @@ var NameRule = Rule.extend({
 });
 ```
 
-In our `NameRule`, we simply validate that the supplied name does equal "Jimi".  There are a few things to point out here with respect to creating a rule.  
+In our `NameRule`, we simply validate that the supplied name does not equal "Jimi".  There are a few things to point out here with respect to creating a rule.  
 
 First, we use the static Rule.`extend` method, which creates a constructor function for us.  You are also free to use ES6 inheritance or traditional prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here]().
 
