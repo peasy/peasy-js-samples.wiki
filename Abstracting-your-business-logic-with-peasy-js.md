@@ -176,7 +176,7 @@ var customerDataProxy = function() {
 };
 ```
 
-In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic.  This is what allows us to scale our application.  We can see by simply swapping data proxies that we now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server).
+In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic.  This is what allows us to scale our application.  We can see by simply swapping data proxies that we now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server).  This data proxy design concept is really key to achieving scalability and easy testability.
 
 Lastly notice that for brevity, we've only defined an insert function in our data proxies.  However, in a real production environment, we would most likely expose all CRUD operations, and perhaps a few more.  You can see a full implementation of the CustomerMongoDataProxy [here](https://github.com/peasy/peasy-js-samples/blob/master/data_proxies/mongo/customerDataProxy.js).
 
@@ -224,11 +224,15 @@ var NameRule = Rule.extend({
 
 In our `NameRule`, we simply validate that the supplied name does not equal "Jimi".  There are a few things to point out here with respect to creating a rule.  
 
-First, we use the static Rule.`extend` method, which creates a constructor function for us.  You are also free to use ES6 inheritance or traditional prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here]().
+First, we use the static Rule.`extend` method, which creates a constructor function for us.  You are also free to use ES6 inheritance or prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#creating-a-rule).
 
-Next, notice that we've supplied a value ("name") for `association`.  This value associates an instance of the rule with a field.  While not required, this is especially helpful for client side validation errors.
+Next, notice that we've supplied a value ("name") for `association`.  This value associates an instance of the rule with a field.  While not required, this is especially helpful for client side validation binding and server side custom error logging.
 
-Lastly, notice that we've supplied an array for `params`.  This value represents the arguments that will be supplied to the constructor of the rule instance.  In addition, these values become accessible in your business logic via the `this` reference.
+In addition, notice that we've supplied an array for `params`.  This value represents the arguments that will be supplied to the constructor of the rule instance.  In addition, these values become accessible in your business logic via the `this` reference.
+
+Finally, we've supplied an implementation for the `onValidate` function.  This implementation is required and requires a call to `invalidate()` when the rule assertion fails.
+
+Rules are extremely flexible and support almost any scenario imaginable.  More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
 
 #### AgeRule
 
