@@ -232,8 +232,6 @@ In addition, notice that we've supplied an array for `params`.  This value repre
 
 Finally, we've supplied an implementation for the `onValidate` function.  This implementation is required and requires a call to `invalidate()` when the rule assertion fails.
 
-Rules are extremely flexible and support almost any scenario imaginable.  More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
-
 #### AgeRule
 
 ```javascript
@@ -278,5 +276,7 @@ var CustomerService = BusinessService.extend({
 ```
 
 Summary
+
+Rules are extremely flexible and can be written and configured to support almost any scenario imaginable.  More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
 
 Plug peasy-samples
