@@ -176,7 +176,7 @@ var customerDataProxy = function() {
 };
 ```
 
-In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic.  This is what allows us to scale our application.  So you can see by simply swapping data proxies that you now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server).
+In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic.  This is what allows us to scale our application.  We can see by simply swapping data proxies that we now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server).
 
 Lastly notice that for brevity, we've only defined an insert function in our data proxies.  However, in a real production environment, we would most likely expose all CRUD operations, and perhaps a few more.  You can see a full implementation of the CustomerMongoDataProxy [here](https://github.com/peasy/peasy-js-samples/blob/master/data_proxies/mongo/customerDataProxy.js).
 
@@ -195,13 +195,17 @@ var CustomerService = BusinessService.extend({
 }).service;
 ```
 
-For brevity, we've implemented custom logic for our insert command.
+In our CustomerService implementation, we've provided initialization logic that is executed before the rules are validated in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).  There are a few things to point out here with respect to creating a business service.  
 
-Initialization Logic
+First, we use the static BusinessService.`extend` method, which creates a constructor function for us.  You are also free to use ES6 inheritance or traditional prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service).
 
-Data access logic
+Next, notice that we've supplied an implementation for `_onInsertCommandIntialization()`.  As previously discussed, our business services are essentially command factories, exposing CRUD operations (and others) that are exposed to an execution pipeline. 
 
-Notice, however, that we have not added any business rules.  Let's create them now:
+Each command executes a series of steps that you can provide custom business logic for.  In this scenario, we've provided initialization logic for the CustomerService's exposed [InsertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommanddata).
+
+For brevity, we've implemented custom logic for our insert command.  In this example, we whitelist all of the fields that we deem as acceptable within our system.  All possible function hooks can be found [here]().
+
+Notice, however, that we have not yet added any business rules.  Let's create them now:
 
 #### NameRule
 
@@ -211,7 +215,7 @@ var NameRule = Rule.extend({
   params: ['name'],
   functions: {
     _onValidate: function(done) {
-      if (!this.name) {
+      if (this.name === "Jimi") {
         this._invalidate("Name cannot be Jimi");
       }
       done();
@@ -220,7 +224,13 @@ var NameRule = Rule.extend({
 });
 ```
 
-Hopefully you see an opportunity to create a more abstract field required rule that can be reused in many command implementations.  One can be viewed [here](https://github.com/peasy/peasy-js-samples/blob/master/business_logic/rules/fieldRequiredRule.js).
+In our `NameRule`, we simply validate that the supplied name does equal "Jimi".  There are a few things to point out here with respect to creating a rule.  
+
+First, we use the static Rule.`extend` method, which creates a constructor function for us.  You are also free to use ES6 inheritance or traditional prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here]().
+
+Next, notice that we've supplied a value ("name") for `association`.  This value associates an instance of the rule with a field.  While not required, this is especially helpful for client side validation errors.
+
+Lastly, notice that we've supplied an array for `params`.  This value represents the arguments that will be supplied to the constructor of the rule instance.  In addition, these values become accessible in your business logic via the `this` reference.
 
 #### AgeRule
 
@@ -238,6 +248,10 @@ var AgeRule = Rule.extend({
   }
 });
 ```
+
+In our `AgeRule`, we simply validate that the supplied birthdate is within an expected range.  Like our [`NameRule`]() implementation, we supply values for `association` and `params`, and provide the required implementation for `_onValidate`.
+
+Now let's wire them up in our CustomerService:
 
 #### Wiring up our rules
 
