@@ -178,7 +178,7 @@ var customerDataProxy = function() {
 
 In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic.  This is what allows us to scale our application.  We can see by simply swapping data proxies that we now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server).  This data proxy design concept is really key to achieving scalability and easy testability.
 
-Lastly notice that for brevity, we've only defined an insert function in our data proxies.  However, in a real production environment, we would most likely expose all CRUD operations, and perhaps a few more.  You can see a full implementation of the CustomerMongoDataProxy [here](https://github.com/peasy/peasy-js-samples/blob/master/data_proxies/mongo/customerDataProxy.js).
+Lastly notice that for brevity, we've only defined an `insert` function in our data proxies.  However, in a real production environment, we would most likely expose all CRUD operations, and perhaps a few more.  You can see a full implementation of the CustomerMongoDataProxy [here](https://github.com/peasy/peasy-js-samples/blob/master/data_proxies/mongo/customerDataProxy.js).
 
 #### CustomerService
 
@@ -249,7 +249,7 @@ var AgeRule = Rule.extend({
 });
 ```
 
-In our `AgeRule`, we simply validate that the supplied birthdate is within an expected range.  Like our [`NameRule`]() implementation, we supply values for `association` and `params`, and provide the required implementation for `_onValidate`.
+In our `AgeRule`, we simply validate that the supplied birthdate is within an expected range.  Like our [`NameRule`](https://github.com/peasy/peasy-js-samples/wiki/Abstracting-your-business-logic-with-peasy-js#namerule) implementation, we supply values for `association` and `params`, and provide the required implementation for `_onValidate`.
 
 Now let's wire them up in our CustomerService:
 
@@ -275,7 +275,7 @@ var CustomerService = BusinessService.extend({
 }).service;
 ```
 
-In our final piece of code, we've wired up our rules in our business service and have injected them into our insert command execution pipeline.  We've done this by supplying an implementation for the `getRulesForInsertCommand()` function.
+In our final piece of code, we've wired up our rules in our business service and have injected them into our insert command execution pipeline.  We've done this by supplying an implementation for the `_getRulesForInsertCommand()` function.
 
 In this sample, we have configured both rules to execute regardless of the outcome of one one another.  For example, if the NameRule validation fails, the AgeRule will still be evaluated, and vice versa.  
 
