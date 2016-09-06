@@ -58,7 +58,7 @@ peasy-js encompasses four main actors.  Each actor is outlined below with a brie
   * File System
   * In-memory data stores for testing
 
-Here is a sample of what it might look like to consume your business logic written with peasy-js within an [angular]() controller:
+Here is a sample of what it might look like to consume your business logic written with peasy-js within an [angular](https://angularjs.org/) service:
 
 ```javascript
 var dataProxy = new CustomerHttpDataProxy();
@@ -75,7 +75,7 @@ command.execute(function(err, result) {
 });
 ```
 
-Now let's look at an example of what it might look like to consume the same business logic written with peasy-js within an [express.js]() controller:
+Now let's look at an example of what it might look like to consume the same business logic written with peasy-js within an [express.js](http://expressjs.com/) controller:
 
 ```javascript
 var dataProxy = new CustomerMongoDataProxy();
