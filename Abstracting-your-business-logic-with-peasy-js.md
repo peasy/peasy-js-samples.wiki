@@ -199,9 +199,9 @@ There are a few points of interest in our CustomerService implementation.
 
 First, we use the static BusinessService.`extend` method, which creates a constructor function exposed via the `service` member of the returned object.  You are also free to use ES6 inheritance or prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service).
 
-Next, notice that we've supplied an implementation for `_onInsertCommandIntialization()`.  As previously discussed, BusinessService is responsible for exposing [commands](https://github.com/peasy/peasy-js/wiki/Command) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to [initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic) and [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.
+Next, notice that we've supplied an implementation for `_onInsertCommandIntialization()`.  As previously mentioned, BusinessService is responsible for exposing [commands](https://github.com/peasy/peasy-js/wiki/Command) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to [initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic) and [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.
 
-In this example, we've provided initialization logic for the CustomerService's exposed [insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommanddata) that whitelists fields before a call to our data proxy's `insert` function is invoked.  However, each default CRUD operation exposed via our business service implementations expose event hooks associated with each command.  These methods can be viewed [here](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).
+In this example, we've provided initialization logic for the CustomerService's exposed [insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommanddata) that whitelists fields before a call to our data proxy's `insert()` function is invoked.  Each default CRUD operation exposed via our business service implementations expose event hooks associated with each command.  These methods can be viewed [here](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).
 
 Now that we've defined our initialization logic for our business service's `insertCommand`, let's create a couple of rules and wire them up accordingly:
 
@@ -275,8 +275,15 @@ var CustomerService = BusinessService.extend({
 }).service;
 ```
 
+In our final piece of code, we've wired up our rules in our business service and have injected them into our insert command execution pipeline.  We've done this by supplying an implementation for the `getRulesForInsertCommand()` function.
+
+In this sample, we have configured both rules to execute regardless of the outcome of one one another.  For example, if the NameRule validation fails, the AgeRule will still be evaluated, and vice versa.  
+
+What's great about peasy-js rules is that they are extremely flexible and can be written and configured to support almost any scenario imaginable.  More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
+
+
 Summary
 
-Rules are extremely flexible and can be written and configured to support almost any scenario imaginable.  More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
+
 
 Plug peasy-samples
