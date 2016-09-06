@@ -58,8 +58,9 @@ peasy-js encompasses four main actors.  Each actor is outlined below with a brie
   * File System
   * In-memory data stores for testing
 
-Here is a sample of what it might look like to consume your business logic written with peasy-js within an [angular](https://angularjs.org/) service:
+Here is a sample of what it might look like to consume your business logic written with peasy-js within an [angular](https://angularjs.org/) service in the client:
 
+##### Figure A
 ```javascript
 var dataProxy = new CustomerHttpDataProxy();
 var service = new CustomerService(dataProxy);
@@ -75,8 +76,9 @@ command.execute(function(err, result) {
 });
 ```
 
-Now let's look at an example of what it might look like to consume the same business logic written with peasy-js within an [express.js](http://expressjs.com/) controller:
+Now let's look at an example of what it might look like to consume the same business logic written with peasy-js within an [express.js](http://expressjs.com/) controller on the server:
 
+#####Figure B
 ```javascript
 var dataProxy = new CustomerMongoDataProxy();
 var service = new CustomerService(dataProxy);
@@ -92,7 +94,7 @@ command.execute(function(err, result) {
 });
 ```
 
-Notice a difference? The beautiful thing is that there is no difference, excepting a different data proxy injected into the [business service]().  
+Notice a difference? The beautiful thing is that there is no difference, excepting a different data proxy injected into the [business service]() in each sample.  
 
 Let's break down both consumption scenarios.  First, a data proxy is instantiated.  Remember that a data proxy is our data access abstraction, and can represent a concrete implementation of file system access, database, queue, cache, in-memory, and HTTP communications.  
 
@@ -100,7 +102,7 @@ This abstraction allows us to swap out data proxies based on desired system arch
 
 Next, a business service is instantiated and injected with the data proxy.  As stated earlier, the business service exposes functionality via command objects.  In this scenario, we want to insert a customer into our data store, so we invoke the ```insertCommand()``` function supplying it with the data that we would like persisted.  
 
-The result is a command instance.  When invoking a command, the command typically receives a payload that is subjected to the business rule pipeline.  If the rule execution is successful, it marshals the call to the proper method of the injected data proxy.
+The result is a command instance.  When invoking a command via `execute()`, the command subjects the `customer` object to the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline).  Within the pipeline, if any rules have been configured and execution of the rules is successful, it marshals the call to the proper method of the injected data proxy.
 
 The result of command execution ends with a callback, containing any unhandled error or an execution result.  The execution result will contain a `result` value indicating a success or failure.  In the event of a failure, `result` will be *false*, and contain a populated array of one or more errors.  In the event of a success, `result` will be *true*, and contain the resulting value accessible via the `value` member.
 
