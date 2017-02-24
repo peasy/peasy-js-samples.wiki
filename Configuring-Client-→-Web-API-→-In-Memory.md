@@ -1,7 +1,5 @@
-#### ASP.NET MVC &#8594; Web API &#8594; In Memory
-![MVC &#8594; API &#8594; In Memory](https://www.dropbox.com/s/ubegb4hp860nkjf/MVC-API.png?dl=0&raw=1)
-
-Watch the configuration video [here](https://youtu.be/FkRDAkiRnWA).
+#### Client &#8594; Web API &#8594; In Memory
+![archlessmongo](https://www.dropbox.com/s/l7wl0698mrba4kx/FullArchitectureLessMongo.svg?dl=0&raw=1)
 
 In this scenario, the ASP.NET MVC client consumes [business services](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) that are injected with [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) that use HTTP (via HttpClient) to communicate with the Web API application.  In turn, the Web API application uses business services that are injected with data proxies that communicate with in-memory data stores.
 
