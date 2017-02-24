@@ -1,7 +1,5 @@
-#### ASP.NET MVC &#8594; Web API &#8594; SQL Server
-![MVC &#8594; APS &#8594; SQL Server](https://www.dropbox.com/s/rv5rd4omoghluq9/MVC-API-SQL%20%281%29.png?dl=0&raw=1)
-
-Watch the configuration video [here](https://youtu.be/eq8s4lK-h4U).
+#### Client &#8594; Web API &#8594; MongoDB
+![architecture](https://www.dropbox.com/s/lor4dm0o3kdanf5/FullArchitecture.svg?dl=0&raw=1)
 
 In this scenario, the ASP.NET MVC client consumes [business services](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) that are injected with [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) that use HTTP (via HttpClient) to communicate with the Web API application.  In turn, the Web API application uses business services that are injected with data proxies that use Entity Framework 6.0 to communicate with a SQL Server database.
 
