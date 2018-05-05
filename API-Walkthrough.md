@@ -1,4 +1,4 @@
-*In order to successfully follow along with this tutorial, please be sure to read [running the application] (https://github.com/peasy/peasy-js-samples#running-the-application).*
+*In order to successfully follow along with this tutorial, please be sure to read [running the application](https://github.com/peasy/peasy-js-samples#running-the-application).*
 
 This walkthrough covers consuming our fictitious order entry / inventory management web api by creating a customer, category, product, and placing an order on behalf of the new customer. Further, it covers submitting and shipping an order to see how it affects inventory.
 
