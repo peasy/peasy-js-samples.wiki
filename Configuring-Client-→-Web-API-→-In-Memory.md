@@ -3,8 +3,9 @@
 
 In this scenario, the client consumes [business services](https://github.com/peasy/peasy-js/wiki/BusinessService) that are injected with [data proxies](https://github.com/peasy/peasy-js/wiki/Data-Proxy) that use HTTP to communicate with the Web API application.  In turn, the Web API application uses business services that are injected with data proxies that communicate with in-memory data stores.
 
-To configure the client to consume http data proxies that communicate with the Web API, open [```client/businessLogic.js```](https://github.com/peasy/peasy-js-samples/blob/master/client/businessLogic.js) and follow these steps:
+To configure the react client to consume http data proxies that communicate with the Web API, open [businessLogic.js](https://github.com/peasy/peasy-js-samples/blob/master/client/react/src/businessLogic.js) and follow these steps:
 
+```
 1.) Locate and *comment* the following line: 
 ```javascript 
 // configureInMemory();
@@ -15,7 +16,7 @@ To configure the client to consume http data proxies that communicate with the W
 configureHttp();
 ```
 
-To configure the server to consume in-memory data proxies, open [```server/wireUpRoutes.js```](https://github.com/peasy/peasy-js-samples/blob/master/server/wireUpRoutes.js) and follow these steps:
+To configure the server to consume in-memory data proxies, open [```wireUpRoutes.js```](https://github.com/peasy/peasy-js-samples/blob/master/server/wireUpRoutes.js) and follow these steps:
 
 1.) Locate and *uncomment* the following line: 
 ```javascript 
@@ -27,4 +28,4 @@ var proxyFactory = require('./data_proxies/in-memory/inMemoryDataProxyFactory');
 // var proxyFactory = require('./data_proxies/mongo/mongoDataProxyFactory');
 ```
 
-3.) Restart the application to ensure that the new proxies are consumed.
+3.) Rebuild and restart the application to ensure that the new proxies are consumed.
