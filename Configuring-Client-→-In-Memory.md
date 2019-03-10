@@ -1,5 +1,5 @@
 #### Client &#8594; In Memory
-![archlessnode](https://www.dropbox.com/s/ifzuwhse8thvn7p/FullArchitectureLessNode%20%281%29.svg?dl=01&raw=1)
+![archlessnode](FullArchitectureLessNode.svg)
 
 In this scenario, the client consumes [business services](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) that are injected with [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) that communicate with in-memory data stores.  
 
