@@ -27,4 +27,4 @@ var proxyFactory = require('./data_proxies/in-memory/inMemoryDataProxyFactory');
 // var proxyFactory = require('./data_proxies/mongo/mongoDataProxyFactory');
 ```
 
-3.) Rebuild and restart the application to ensure that the new proxies are consumed.
+3.) Restart the application to ensure that the new proxies are consumed.
