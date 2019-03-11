@@ -3,7 +3,7 @@
 
 In this scenario, the client consumes [business services](https://github.com/peasy/peasy-js/wiki/BusinessService) that are injected with [data proxies](https://github.com/peasy/peasy-js/wiki/Data-Proxy) that use HTTP to communicate with the Web API application.  In turn, the Web API application uses business services that are injected with data proxies that communicate with a MongoDB database.
 
-To configure the client to consume http data proxies that communicate with the Web API, open [```client/businessLogic.js```](https://github.com/peasy/peasy-js-samples/blob/master/client/businessLogic.js) and follow these steps:
+To configure the react client to consume http data proxies that communicate with the Web API, open [businessLogic.js](https://github.com/peasy/peasy-js-samples/blob/master/client/react/src/businessLogic.js) and follow these steps:
 
 1.) Locate and *comment* the following line: 
 ```javascript 
@@ -15,7 +15,7 @@ To configure the client to consume http data proxies that communicate with the W
 configureHttp();
 ```
 
-To configure the server to consume MongoDB data proxies, open [```server/wireUpRoutes.js```](https://github.com/peasy/peasy-js-samples/blob/master/server/wireUpRoutes.js) and follow these steps:
+To configure the server to consume MongoDB data proxies, open [```wireUpRoutes.js```](https://github.com/peasy/peasy-js-samples/blob/master/server/wireUpRoutes.js) and follow these steps:
 
 1.) Locate and *comment* the following line: 
 ```javascript 
