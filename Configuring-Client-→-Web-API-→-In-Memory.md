@@ -5,7 +5,6 @@ In this scenario, the client consumes [business services](https://github.com/pea
 
 To configure the react client to consume http data proxies that communicate with the Web API, open [businessLogic.js](https://github.com/peasy/peasy-js-samples/blob/master/client/react/src/businessLogic.js) and follow these steps:
 
-```
 1.) Locate and *comment* the following line: 
 ```javascript 
 // configureInMemory();
